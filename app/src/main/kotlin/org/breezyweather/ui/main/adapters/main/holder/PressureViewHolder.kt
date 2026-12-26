@@ -16,6 +16,7 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
@@ -25,11 +26,11 @@ import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatValue
-import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.ui.common.widgets.ArcProgress
+import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 
@@ -60,10 +61,17 @@ class PressureViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                 progress = mPressure.minus(963f)
                 pressureValueView.text = it.formatValue(context)
             }
-            val pressureColor = context.getThemeColor(androidx.appcompat.R.attr.colorPrimary)
+            val isLight = ThemeManager.isLightTheme(context, location)
+            val pressureColor = WeatherTonalColors.primaryContainer(context, location)
             pressureProgress.apply {
                 setProgressColor(pressureColor)
-                setArcBackgroundColor(ColorUtils.setAlphaComponent(pressureColor, (255 * 0.1).toInt()))
+                setArcBackgroundColor(
+                    if (isLight) {
+                        ColorUtils.setAlphaComponent(Color.BLACK, 24)
+                    } else {
+                        ColorUtils.setAlphaComponent(Color.WHITE, 36)
+                    }
+                )
                 max = 100f
             }
 

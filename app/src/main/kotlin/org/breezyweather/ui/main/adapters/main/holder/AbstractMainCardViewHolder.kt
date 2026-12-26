@@ -28,8 +28,10 @@ import breezyweather.domain.location.model.Location
 import com.google.android.material.card.MaterialCardView
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
+import org.breezyweather.common.extensions.dpToPx
 import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
+import org.breezyweather.ui.theme.weatherView.WeatherView
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
 
 @SuppressLint("ObjectAnimatorBinding")
@@ -49,10 +51,16 @@ abstract class AbstractMainCardViewHolder(
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
         mLocation = location
         if (itemView is MaterialCardView) {
+            val isLight = ThemeManager.isLightTheme(context, location)
             (itemView as MaterialCardView).apply {
                 elevation = 0f
                 cardElevation = 0f
-                strokeWidth = 0
+                strokeWidth = context.dpToPx(0.75f).toInt().coerceAtLeast(1)
+                strokeColor = if (isLight) {
+                    ColorUtils.setAlphaComponent(Color.BLACK, 14)
+                } else {
+                    ColorUtils.setAlphaComponent(Color.WHITE, 22)
+                }
                 setCardBackgroundColor(WeatherTonalColors.surfaceContainer(context, location))
             }
         }
@@ -95,24 +103,34 @@ abstract class AbstractMainCardViewHolder(
 
 /**
  * Computes weather-harmonized Material Design 3 tonal surface colors matching DESIGN.md.
+ * Uses translucent atmospheric tones over the live WeatherView sky so cards never collapse
+ * into dead black boxes against bright blue night or warm sunny backgrounds.
  */
 object WeatherTonalColors {
     @ColorInt
     private fun skySeed(context: Context, location: Location): Int {
+        val kind = WeatherViewController.getWeatherKind(location)
+        val isDay = WeatherViewController.isDaylight(location)
+        // MeteorShowerImplementor.themeColor is very dark (#141C2C) while the rendered sky
+        // gradient is rich cobalt-indigo (#364277). Match the actual visible sky tone.
+        if (kind == WeatherView.WEATHER_KIND_CLEAR && !isDay) {
+            return Color.rgb(54, 66, 119)
+        }
         val delegate = ThemeManager.getInstance(context).weatherThemeDelegate
-        return delegate.getBackgroundColor(
-            context,
-            WeatherViewController.getWeatherKind(location),
-            WeatherViewController.isDaylight(location)
-        )
+        return delegate.getBackgroundColor(context, kind, isDay)
     }
 
     @ColorInt
-    private fun normalizeSeed(@ColorInt color: Int, maxValue: Float, maxSat: Float): Int {
+    private fun normalizeSeed(
+        @ColorInt color: Int,
+        minValue: Float = 0f,
+        maxValue: Float = 1f,
+        maxSat: Float = 1f,
+    ): Int {
         val hsv = FloatArray(3)
         Color.colorToHSV(color, hsv)
         hsv[1] = hsv[1].coerceAtMost(maxSat)
-        hsv[2] = hsv[2].coerceAtMost(maxValue)
+        hsv[2] = hsv[2].coerceIn(minValue, maxValue)
         return Color.HSVToColor(hsv)
     }
 
@@ -121,30 +139,28 @@ object WeatherTonalColors {
         val isLight = ThemeManager.isLightTheme(context, location)
         val raw = skySeed(context, location)
         if (raw == Color.TRANSPARENT) {
-            return Color.parseColor(if (isLight) "#F5E4DA" else "#231E1C")
+            return ColorUtils.setAlphaComponent(
+                Color.parseColor(if (isLight) "#F7F2EE" else "#202430"),
+                if (isLight) 232 else 208
+            )
         }
-        return if (isLight) {
-            val seed = normalizeSeed(raw, maxValue = 0.92f, maxSat = 0.45f)
-            ColorUtils.blendARGB(Color.WHITE, seed, 0.12f)
+        val base = if (isLight) {
+            val seed = normalizeSeed(raw, minValue = 0.85f, maxValue = 0.96f, maxSat = 0.35f)
+            ColorUtils.blendARGB(Color.WHITE, seed, 0.22f)
         } else {
-            val seed = normalizeSeed(raw, maxValue = 0.58f, maxSat = 0.65f)
-            ColorUtils.blendARGB(Color.parseColor("#1B1918"), seed, 0.28f)
+            val seed = normalizeSeed(raw, minValue = 0.30f, maxValue = 0.44f, maxSat = 0.50f)
+            ColorUtils.blendARGB(Color.parseColor("#111624"), seed, 0.58f)
         }
+        return ColorUtils.setAlphaComponent(base, if (isLight) 232 else 204)
     }
 
     @ColorInt
     fun surfaceContainerHigh(context: Context, location: Location): Int {
         val isLight = ThemeManager.isLightTheme(context, location)
-        val raw = skySeed(context, location)
-        if (raw == Color.TRANSPARENT) {
-            return Color.parseColor(if (isLight) "#EED9CE" else "#312B28")
-        }
         return if (isLight) {
-            val seed = normalizeSeed(raw, maxValue = 0.88f, maxSat = 0.48f)
-            ColorUtils.blendARGB(Color.parseColor("#F5F0EC"), seed, 0.20f)
+            ColorUtils.setAlphaComponent(Color.BLACK, 16)
         } else {
-            val seed = normalizeSeed(raw, maxValue = 0.65f, maxSat = 0.62f)
-            ColorUtils.blendARGB(Color.parseColor("#282422"), seed, 0.34f)
+            ColorUtils.setAlphaComponent(Color.WHITE, 28)
         }
     }
 
@@ -153,16 +169,17 @@ object WeatherTonalColors {
         val isLight = ThemeManager.isLightTheme(context, location)
         val raw = skySeed(context, location)
         if (raw == Color.TRANSPARENT) {
-            return Color.parseColor(if (isLight) "#FFDBC9" else "#753405")
+            return Color.parseColor(if (isLight) "#D8E2FF" else "#B4C8FF")
         }
         val hsv = FloatArray(3)
         Color.colorToHSV(raw, hsv)
         if (isLight) {
-            hsv[1] = hsv[1].coerceAtLeast(0.24f).coerceAtMost(0.45f)
-            hsv[2] = 0.98f
+            hsv[1] = hsv[1].coerceIn(0.22f, 0.40f)
+            hsv[2] = 0.94f
         } else {
-            hsv[1] = hsv[1].coerceAtLeast(0.35f).coerceAtMost(0.75f)
-            hsv[2] = 0.46f
+            // Luminous pastel M3 primary container stands out cleanly on dark tonal cards
+            hsv[1] = hsv[1].coerceIn(0.26f, 0.38f)
+            hsv[2] = 0.93f
         }
         return Color.HSVToColor(hsv)
     }
@@ -170,27 +187,32 @@ object WeatherTonalColors {
     @ColorInt
     fun onPrimaryContainer(context: Context, location: Location): Int {
         val bg = primaryContainer(context, location)
-        return if (ColorUtils.calculateLuminance(bg) > 0.42) {
-            Color.parseColor("#231712")
+        return if (ColorUtils.calculateLuminance(bg) > 0.36) {
+            val hsv = FloatArray(3)
+            Color.colorToHSV(bg, hsv)
+            hsv[1] = (hsv[1] + 0.30f).coerceAtMost(0.75f)
+            hsv[2] = 0.22f
+            Color.HSVToColor(hsv)
         } else {
-            Color.parseColor("#FFF4EE")
+            Color.parseColor("#FFFFFF")
         }
     }
 
     @ColorInt
     fun onSurfaceVariant(isLight: Boolean): Int {
-        return Color.parseColor(if (isLight) "#52443C" else "#D7C2B7")
+        return Color.parseColor(if (isLight) "#44474E" else "#E2E6F2")
     }
 
     @ColorInt
     fun alertContainer(@ColorInt alertColor: Int, isLight: Boolean): Int {
-        return if (isLight) {
-            val seed = normalizeSeed(alertColor, maxValue = 0.85f, maxSat = 0.65f)
-            ColorUtils.blendARGB(Color.WHITE, seed, 0.16f)
+        val base = if (isLight) {
+            val seed = normalizeSeed(alertColor, minValue = 0.72f, maxValue = 0.90f, maxSat = 0.55f)
+            ColorUtils.blendARGB(Color.WHITE, seed, 0.22f)
         } else {
-            val seed = normalizeSeed(alertColor, maxValue = 0.68f, maxSat = 0.72f)
-            ColorUtils.blendARGB(Color.parseColor("#191A1E"), seed, 0.30f)
+            val seed = normalizeSeed(alertColor, minValue = 0.38f, maxValue = 0.56f, maxSat = 0.58f)
+            ColorUtils.blendARGB(Color.parseColor("#131826"), seed, 0.52f)
         }
+        return ColorUtils.setAlphaComponent(base, if (isLight) 232 else 212)
     }
 
     @ColorInt
@@ -198,11 +220,11 @@ object WeatherTonalColors {
         val hsv = FloatArray(3)
         Color.colorToHSV(alertColor, hsv)
         if (isLight) {
-            hsv[1] = hsv[1].coerceAtMost(0.82f)
-            hsv[2] = hsv[2].coerceAtMost(0.62f)
+            hsv[1] = hsv[1].coerceAtMost(0.80f)
+            hsv[2] = hsv[2].coerceAtMost(0.58f)
         } else {
-            hsv[1] = hsv[1].coerceAtMost(0.55f)
-            hsv[2] = hsv[2].coerceAtLeast(0.88f)
+            hsv[1] = hsv[1].coerceAtMost(0.50f)
+            hsv[2] = hsv[2].coerceAtLeast(0.92f)
         }
         return Color.HSVToColor(hsv)
     }

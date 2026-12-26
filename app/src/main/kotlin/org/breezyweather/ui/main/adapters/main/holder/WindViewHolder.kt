@@ -16,6 +16,7 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,6 +50,10 @@ class WindViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         itemAnimationEnabled: Boolean,
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
+
+        windDirectionView.imageTintList = ColorStateList.valueOf(
+            WeatherTonalColors.primaryContainer(context, location)
+        )
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.wind))
 

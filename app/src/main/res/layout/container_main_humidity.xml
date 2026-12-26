@@ -53,7 +53,7 @@
                 android:id="@+id/waves_background"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:alpha="0.22"
+                android:alpha="0.12"
                 android:importantForAccessibility="no" />
 
             <ImageView
@@ -117,11 +117,16 @@
 
             <TextView
                 android:id="@+id/dew_point_value"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textColor="?attr/colorOnTertiary"
                 android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeMaxTextSize="13sp"
                 app:layout_constraintBottom_toBottomOf="@+id/dew_point_circle"
                 app:layout_constraintEnd_toEndOf="@+id/dew_point_circle"
                 app:layout_constraintStart_toStartOf="@+id/dew_point_circle"
@@ -130,7 +135,7 @@
 
             <TextView
                 android:textAppearance="?attr/textAppearanceLabelLarge"
-                android:textColor="?attr/colorOnTertiaryContainer"
+                android:textColor="?attr/colorSurfaceInverse"
                 android:gravity="start"
                 android:id="@+id/dew_point_title"
                 android:layout_width="0dp"

@@ -16,12 +16,15 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.ColorUtils
 import breezyweather.domain.location.model.Location
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.currentLocale
@@ -30,6 +33,8 @@ import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getLevel
 import org.breezyweather.domain.weather.model.getShape
+import org.breezyweather.domain.weather.model.getUVColor
+import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.format
 import kotlin.math.roundToInt
@@ -40,6 +45,7 @@ class UvViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     private val sunShapeView: ImageView = itemView.findViewById(R.id.sun_shape)
     private val uvIndexValueView: TextView = itemView.findViewById(R.id.uv_index_value)
     private val uvIndexLevelView: TextView = itemView.findViewById(R.id.uv_index_level)
+    private val uvProgressView: LinearProgressIndicator = itemView.findViewById(R.id.uv_progress)
 
     override fun onBindView(
         activity: BreezyActivity,
@@ -61,6 +67,18 @@ class UvViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             ?.format(decimals = 0, locale = context.currentLocale)
             ?: "-"
         uvIndexLevelView.text = location.weather!!.current?.uV?.getLevel(context) ?: "-"
+
+        val uv = location.weather!!.current?.uV
+        val uvValue = uv?.index?.roundToInt()?.coerceIn(0, 11) ?: 0
+        val isLight = ThemeManager.isLightTheme(context, location)
+        val indicatorColor = uv?.getUVColor(context) ?: WeatherTonalColors.primaryContainer(context, location)
+        uvProgressView.setIndicatorColor(indicatorColor)
+        uvProgressView.trackColor = if (isLight) {
+            ColorUtils.setAlphaComponent(Color.BLACK, 24)
+        } else {
+            ColorUtils.setAlphaComponent(Color.WHITE, 34)
+        }
+        uvProgressView.progress = uvValue.coerceAtLeast(if (uv?.index != null) 1 else 0)
 
         location.weather!!.current?.uV?.getContentDescription(context)?.let {
             talkBackBuilder.append(context.getString(R.string.colon_separator))

@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
+import androidx.compose.ui.unit.sp
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import breezyweather.domain.location.model.Location
 import breezyweather.domain.source.SourceFeature
@@ -157,9 +158,10 @@ class FooterViewHolder(
                         WeatherViewController.getWeatherKind(location),
                         WeatherViewController.isDaylight(location)
                     )
-                ),
+                ).copy(alpha = 0.80f),
+                fontSize = 12.sp,
                 textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Normal
             )
         }
 

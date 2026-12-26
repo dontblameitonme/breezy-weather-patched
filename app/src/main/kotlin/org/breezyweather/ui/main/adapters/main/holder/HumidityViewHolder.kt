@@ -16,7 +16,9 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -37,6 +39,7 @@ class HumidityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
 ) {
     private val humidityValueView: TextView = itemView.findViewById(R.id.humidity_value)
     private val wavesBackgroundView: ImageView = itemView.findViewById(R.id.waves_background)
+    private val dewPointCircleView: View = itemView.findViewById(R.id.dew_point_circle)
     private val dewPointValueView: TextView = itemView.findViewById(R.id.dew_point_value)
 
     override fun onBindView(
@@ -47,6 +50,12 @@ class HumidityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         itemAnimationEnabled: Boolean,
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
+
+        val badgeBg = WeatherTonalColors.primaryContainer(context, location)
+        val badgeFg = WeatherTonalColors.onPrimaryContainer(context, location)
+        dewPointCircleView.backgroundTintList = ColorStateList.valueOf(badgeBg)
+        dewPointValueView.setTextColor(badgeFg)
+        wavesBackgroundView.imageTintList = ColorStateList.valueOf(badgeBg)
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.humidity))
         location.weather!!.current?.let { current ->

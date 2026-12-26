@@ -239,11 +239,14 @@ class MainAdapter(
                 )
             }
             mHost!!.post {
-                holder.checkEnterScreen(
+                val hasAnimated = holder.checkEnterScreen(
                     mHost!!,
                     mPendingAnimatorList ?: ArrayList(),
                     mListAnimationEnabled && mViewHasAnimatedList.getOrElse(position) { null } != true
                 )
+                if (hasAnimated) {
+                    mViewHasAnimatedList[position] = true
+                }
             }
         }
     }

@@ -48,11 +48,10 @@ abstract class AbstractMainViewHolder(
         this.context = context
         this.provider = provider
         this.itemAnimationEnabled = itemAnimationEnabled
+        cancelRunningAnimators()
+        resetTransform()
         mInScreen = false
-        mDelayController = null
-        if (listAnimationEnabled) {
-            itemView.alpha = 0f
-        }
+        itemView.alpha = if (listAnimationEnabled) 0f else 1f
     }
 
     val top
@@ -71,6 +70,7 @@ abstract class AbstractMainViewHolder(
             if (listAnimationEnabled) {
                 executeEnterAnimator(pendingAnimatorList)
             } else {
+                resetTransform()
                 onEnterScreen()
             }
             return true
@@ -79,11 +79,21 @@ abstract class AbstractMainViewHolder(
     }
 
     fun executeEnterAnimator(pendingAnimatorList: MutableList<Animator>) {
+        cancelRunningAnimators()
+        resetTransform()
         itemView.alpha = 0f
         mItemAnimator = getEnterAnimator(pendingAnimatorList).apply {
             addListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationCancel(animation: Animator) {
                     pendingAnimatorList.remove(mItemAnimator)
+                    resetTransform()
+                    itemView.alpha = 1f
+                }
+
+                override fun onAnimationEnd(animation: Animator) {
+                    pendingAnimatorList.remove(mItemAnimator)
+                    resetTransform()
+                    itemView.alpha = 1f
                 }
             })
         }
@@ -101,11 +111,17 @@ abstract class AbstractMainViewHolder(
 
     @CallSuper
     open fun onEnterScreen() {
-        // Ensure visibility
+        // Ensure visibility and clean final alignment
         itemView.alpha = 1f
     }
 
     open fun onRecycleView() {
+        cancelRunningAnimators()
+        resetTransform()
+        itemView.alpha = 1f
+    }
+
+    private fun cancelRunningAnimators() {
         mDelayController?.let {
             it.cancel()
             mDelayController = null
@@ -114,5 +130,13 @@ abstract class AbstractMainViewHolder(
             it.cancel()
             mItemAnimator = null
         }
+    }
+
+    private fun resetTransform() {
+        itemView.translationX = 0f
+        itemView.translationY = 0f
+        itemView.scaleX = 1f
+        itemView.scaleY = 1f
+        itemView.rotation = 0f
     }
 }

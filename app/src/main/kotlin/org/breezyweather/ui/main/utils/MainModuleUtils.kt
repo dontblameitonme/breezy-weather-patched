@@ -20,30 +20,23 @@ import android.animation.Animator
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.view.View
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import org.breezyweather.common.extensions.dpToPx
-import org.breezyweather.common.extensions.getFloatingOvershotEnterAnimators
-import kotlin.math.max
 
 object MainModuleUtils {
 
-    private const val BASE_ENTER_DURATION: Long = 500
+    private const val BASE_ENTER_DURATION: Long = 260
 
     fun getEnterAnimator(view: View, pendingCount: Int): Animator {
-        val animators = view.getFloatingOvershotEnterAnimators(
-            0.4f + 0.2f * pendingCount,
-            view.context.dpToPx(120f),
-            1.025f,
-            1.025f
-        )
+        val offsetY = view.context.dpToPx(16f)
         return AnimatorSet().apply {
             playTogether(
                 ObjectAnimator.ofFloat(view, "alpha", 0f, 1f),
-                animators[0],
-                animators[1],
-                animators[2]
+                ObjectAnimator.ofFloat(view, "translationY", offsetY, 0f)
             )
-            duration = max(BASE_ENTER_DURATION - pendingCount * 50L, BASE_ENTER_DURATION / 2)
-            startDelay = pendingCount * 200L
+            interpolator = FastOutSlowInInterpolator()
+            duration = BASE_ENTER_DURATION
+            startDelay = (pendingCount * 35L).coerceAtMost(140L)
         }
     }
 }

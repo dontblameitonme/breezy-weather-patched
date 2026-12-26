@@ -57,7 +57,7 @@ class WindViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         windSpeedValueView.setTextColor(palette.onSurface)
         windDetailView.setTextColor(palette.onSurfaceVariant)
         ImageViewCompat.setImageTintList(windDirectionView, ColorStateList.valueOf(palette.primary))
-        windDirectionView.alpha = 0.16f
+        windDirectionView.alpha = 0.12f
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.wind))
 

@@ -51,9 +51,9 @@
 
             <ImageView
                 android:id="@+id/wind_direction"
-                android:layout_width="86dp"
-                android:layout_height="86dp"
-                android:alpha="0.16"
+                android:layout_width="74dp"
+                android:layout_height="74dp"
+                android:alpha="0.12"
                 android:importantForAccessibility="no"
                 app:layout_constraintBottom_toBottomOf="@+id/block_bottom_guideline"
                 app:layout_constraintEnd_toEndOf="@+id/block_end_guideline" />

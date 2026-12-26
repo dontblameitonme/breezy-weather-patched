@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft radial warm sun glow -->
+    <path android:pathData="M63.5,20.5A25,25 0 1 1 63.5,70.5A25,25 0 1 1 63.5,20.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="63.5"
+                android:centerY="45.5"
+                android:gradientRadius="25">
+                <item android:offset="0" android:color="#66FFD166" />
+                <item android:offset="0.5" android:color="#28FFAB40" />
+                <item android:offset="1" android:color="#00FFAB40" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Material 3 gradient sun disc -->
+    <path android:pathData="M63.5,33.3A12.2,12.2 0 1 1 63.5,57.7A12.2,12.2 0 1 1 63.5,33.3Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54.5"
+                android:startY="35.5"
+                android:endX="72.5"
+                android:endY="55.5">
+                <item android:offset="0" android:color="#FFE89C" />
+                <item android:offset="0.55" android:color="#FFC94A" />
+                <item android:offset="1" android:color="#FF9E2C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle elevation shadow under cloud -->
+    <path
+        android:fillColor="#2E090E1A"
+        android:pathData="M41.5,75.3A9.5,9.5 0 0 1 39.26,56.57A12.5,12.5 0 0 1 64.19,57.38A9,9 0 0 1 63,75.3Z" />
+    <!-- Smooth Material 3 cloud silhouette with cool tonal gradient -->
+    <path android:pathData="M41.5,73.5A9.5,9.5 0 0 1 39.26,54.77A12.5,12.5 0 0 1 64.19,55.58A9,9 0 0 1 63,73.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="52"
+                android:startY="44"
+                android:endX="52"
+                android:endY="74">
+                <item android:offset="0" android:color="#FFFFFF" />
+                <item android:offset="0.62" android:color="#F1F5FC" />
+                <item android:offset="1" android:color="#D2DDF2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

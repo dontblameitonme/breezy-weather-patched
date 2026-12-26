@@ -28,28 +28,28 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.12" />
+                app:layout_constraintGuide_percent="0.08" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/block_bottom_guideline"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.88" />
+                app:layout_constraintGuide_percent="0.92" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/block_start_guideline"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.12" />
+                app:layout_constraintGuide_percent="0.08" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/block_end_guideline"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.88" />
+                app:layout_constraintGuide_percent="0.92" />
 
             <ImageView
                 android:id="@+id/visibility_shape"
@@ -69,19 +69,20 @@
                 android:src="@drawable/ic_eye"
                 app:layout_constraintBottom_toBottomOf="@+id/title"
                 app:layout_constraintDimensionRatio="1:1"
-                app:layout_constraintEnd_toStartOf="@+id/title"
-                app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="@+id/block_start_guideline"
                 app:layout_constraintTop_toTopOf="@+id/title" />
 
             <TextView
                 android:id="@+id/title"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:accessibilityHeading="true"
+                android:ellipsize="end"
+                android:gravity="start"
                 android:maxLines="1"
                 android:text="@string/visibility"
+                android:textAlignment="viewStart"
                 android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="?attr/colorSurfaceInverse"
                 android:textSize="@dimen/title_text_size"
@@ -92,25 +93,29 @@
 
             <TextView
                 android:id="@+id/visibility_value"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/Weather.TextAppearance.MainBlock.NumberDigit"
                 android:textColor="?attr/colorSurfaceInverse"
-                android:textAlignment="center"
+                android:gravity="start"
+                android:textAlignment="viewStart"
                 android:maxLines="1"
                 android:autoSizeTextType="uniform"
-                android:paddingVertical="4dp"
-                app:autoSizeMaxTextSize="48sp"
+                app:autoSizeMaxTextSize="40sp"
                 app:autoSizeStepGranularity="1sp"
-                app:layout_constraintBottom_toTopOf="@+id/visibility_description"
-                app:layout_constraintTop_toBottomOf="@+id/title"
+                app:layout_constraintBottom_toBottomOf="@+id/block_bottom_guideline"
+                app:layout_constraintEnd_toEndOf="@+id/block_end_guideline"
+                app:layout_constraintStart_toStartOf="@+id/block_start_guideline"
+                app:layout_constraintTop_toTopOf="@+id/block_top_guideline"
                 tools:text="20,940 m" />
 
             <TextView
                 android:id="@+id/visibility_description"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
+                android:gravity="start"
+                android:textAlignment="viewStart"
                 android:maxLines="1"
                 android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="?attr/colorSurfaceInverse"

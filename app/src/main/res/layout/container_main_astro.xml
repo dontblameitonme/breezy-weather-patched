@@ -26,28 +26,28 @@
                 android:id="@+id/block_top_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.1" />
+                app:layout_constraintGuide_percent="0.08" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="vertical"
                 android:id="@+id/block_start_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.1" />
+                app:layout_constraintGuide_percent="0.08" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="horizontal"
                 android:id="@+id/block_bottom_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.9" />
+                app:layout_constraintGuide_percent="0.92" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="vertical"
                 android:id="@+id/block_end_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.9" />
+                app:layout_constraintGuide_percent="0.92" />
 
             <org.breezyweather.ui.common.widgets.astro.SunMoonView
                 android:id="@+id/container_main_sun_moon_controlView"

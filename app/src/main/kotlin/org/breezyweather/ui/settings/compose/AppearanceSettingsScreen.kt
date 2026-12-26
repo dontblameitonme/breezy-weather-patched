@@ -70,6 +70,7 @@ import org.breezyweather.common.extensions.toBitmap
 import org.breezyweather.common.extensions.uiModeManager
 import org.breezyweather.common.options.DarkMode
 import org.breezyweather.common.options.DarkModeLocation
+import org.breezyweather.common.options.WeatherBackgroundStyle
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.common.utils.helpers.SnackbarHelper
 import org.breezyweather.domain.settings.SettingsManager
@@ -286,6 +287,24 @@ fun AppearanceSettingsScreen(
                     onValueChanged = {
                         val newDarkModeLocation = DarkModeLocation.getInstance(it)
                         SettingsManager.getInstance(context).dayNightModeForLocations = newDarkModeLocation.value
+                    }
+                )
+            }
+            smallSeparatorItem()
+            listPreferenceItem(R.string.settings_main_background_style_title) { id ->
+                val styleState = remember {
+                    mutableStateOf(SettingsManager.getInstance(context).weatherBackgroundStyle)
+                }
+                ListPreferenceView(
+                    titleId = id,
+                    selectedKey = styleState.value.id,
+                    valueArrayId = R.array.weather_background_style_values,
+                    nameArrayId = R.array.weather_background_styles,
+                    card = true,
+                    onValueChanged = {
+                        val newStyle = WeatherBackgroundStyle.getInstance(it)
+                        SettingsManager.getInstance(context).weatherBackgroundStyle = newStyle
+                        styleState.value = newStyle
                     }
                 )
             }

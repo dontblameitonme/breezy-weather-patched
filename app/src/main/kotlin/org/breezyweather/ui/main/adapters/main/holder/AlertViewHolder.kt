@@ -28,13 +28,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,12 +44,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.dp
 import breezyweather.domain.location.model.Location
+import com.google.android.material.card.MaterialCardView
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.utils.helpers.IntentHelper
@@ -76,15 +78,25 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         // Don’t show if alertList only contains alerts in the past
         if (location.weather?.alertList?.any { it.endDate == null || it.endDate!!.time > Date().time } == true) {
             itemView.visibility = View.VISIBLE
+            val isLight = ThemeManager.isLightTheme(activity, location)
+            val primaryAlert = location.weather!!.currentAlertList.firstOrNull()
+            if (itemView is MaterialCardView) {
+                val cardBg = if (primaryAlert != null) {
+                    WeatherTonalColors.alertContainer(primaryAlert.color, isLight)
+                } else {
+                    WeatherTonalColors.surfaceContainer(activity, location)
+                }
+                (itemView as MaterialCardView).setCardBackgroundColor(cardBg)
+            }
             itemView.setOnClickListener {
                 IntentHelper.startAlertActivity(activity, location.formattedId)
             }
             itemView.findViewById<ComposeView>(R.id.container_main_first_card_alert_list).setContent {
-                BreezyWeatherTheme(!ThemeManager.isLightTheme(activity, location)) {
+                BreezyWeatherTheme(!isLight) {
                     if (location.weather!!.currentAlertList.isEmpty()) {
                         UpcomingAlerts(location.formattedId)
                     } else {
-                        AlertList(location)
+                        AlertList(location, isLight)
                     }
                 }
             }
@@ -133,12 +145,16 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     @Composable
     fun AlertList(
         location: Location,
+        isLight: Boolean,
         modifier: Modifier = Modifier,
     ) {
         val activity = LocalActivity.current
         val context = LocalContext.current
+        val textColor = if (isLight) Color(0xFF142033) else Color(0xFFEAF1FF)
+        val subTextColor = textColor.copy(alpha = 0.78f)
         Column {
             location.weather!!.currentAlertList.forEach { currentAlert ->
+                val accentColor = Color(WeatherTonalColors.alertAccent(currentAlert.color, isLight))
                 ListItem(
                     modifier = modifier
                         .clickable(
@@ -158,7 +174,7 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                             currentAlert.headline?.ifEmpty {
                                 stringResource(R.string.alert)
                             } ?: stringResource(R.string.alert),
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = textColor,
                             style = MaterialTheme.typography.titleMedium
                         )
                     },
@@ -166,7 +182,7 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                         {
                             Text(
                                 currentAlert.getFormattedDates(location, context),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = subTextColor,
                                 modifier = Modifier
                                     .clearAndSetSemantics {
                                         contentDescription = currentAlert.getFormattedDates(
@@ -182,11 +198,25 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
-                                .size(dimensionResource(R.dimen.material_icon_size))
+                                .size(36.dp)
                                 .aspectRatio(ratio = 1F)
-                                .clip(shape = MaterialShapes.Triangle.toShape())
-                                .background(Color(currentAlert.color))
-                        ) {}
+                                .clip(shape = CircleShape)
+                                .background(accentColor.copy(alpha = 0.20f))
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_warning),
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    },
+                    trailingContent = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = textColor.copy(alpha = 0.6f)
+                        )
                     }
                 )
             }

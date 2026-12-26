@@ -22,11 +22,18 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -205,9 +212,52 @@ class SettingsActivity : BreezyActivity() {
             }
         }
 
+        val layoutDirection = LocalLayoutDirection.current
+        val directionMultiplier = if (layoutDirection == LayoutDirection.Rtl) -1 else 1
+        val navAnimationSpec = tween<IntOffset>(
+            durationMillis = 300,
+            easing = FastOutSlowInEasing
+        )
+
         NavHost(
             navController = navController,
-            startDestination = startDestination
+            startDestination = startDestination,
+            enterTransition = {
+                slideInHorizontally(
+                    animationSpec = navAnimationSpec,
+                    initialOffsetX = { fullWidth -> fullWidth * directionMultiplier }
+                )
+            },
+            exitTransition = {
+                slideOutHorizontally(
+                    animationSpec = navAnimationSpec,
+                    targetOffsetX = { fullWidth -> -(fullWidth / 3) * directionMultiplier }
+                )
+            },
+            popEnterTransition = {
+                slideInHorizontally(
+                    animationSpec = navAnimationSpec,
+                    initialOffsetX = { fullWidth -> -(fullWidth / 3) * directionMultiplier }
+                )
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    animationSpec = navAnimationSpec,
+                    targetOffsetX = { fullWidth -> fullWidth * directionMultiplier }
+                )
+            },
+            predictivePopEnterTransition = {
+                slideInHorizontally(
+                    animationSpec = navAnimationSpec,
+                    initialOffsetX = { fullWidth -> -(fullWidth / 3) * directionMultiplier }
+                )
+            },
+            predictivePopExitTransition = {
+                slideOutHorizontally(
+                    animationSpec = navAnimationSpec,
+                    targetOffsetX = { fullWidth -> fullWidth * directionMultiplier }
+                )
+            }
         ) {
             composable(SettingsScreenRouter.Root.route) {
                 RootSettingsView(

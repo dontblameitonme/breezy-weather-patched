@@ -4,7 +4,7 @@
     android:layout_margin="0dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
+    app:shapeAppearance="@style/ShapeAppearance.Breezy.MetricTile"
     app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -25,33 +25,34 @@
                 android:id="@+id/block_top_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.2" />
+                app:layout_constraintGuide_percent="0.12" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="horizontal"
                 android:id="@+id/block_bottom_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.8" />
+                app:layout_constraintGuide_percent="0.88" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="vertical"
                 android:id="@+id/block_start_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.2" />
+                app:layout_constraintGuide_percent="0.12" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:orientation="vertical"
                 android:id="@+id/block_end_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintGuide_percent="0.8" />
+                app:layout_constraintGuide_percent="0.88" />
 
             <ImageView
                 android:id="@+id/wind_direction"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
+                android:alpha="0.22"
                 android:importantForAccessibility="no"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

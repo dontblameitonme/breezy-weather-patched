@@ -28,15 +28,51 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = MdDarkPrimary,
+    onPrimary = MdDarkOnPrimary,
+    primaryContainer = MdDarkPrimaryContainer,
+    onPrimaryContainer = MdDarkOnPrimaryContainer,
+    secondary = MdDarkSecondary,
+    onSecondary = MdDarkOnSecondary,
+    secondaryContainer = MdDarkSecondaryContainer,
+    onSecondaryContainer = MdDarkOnSecondaryContainer,
+    tertiary = MdDarkTertiary,
+    onTertiary = MdDarkOnTertiary,
+    tertiaryContainer = MdDarkTertiaryContainer,
+    onTertiaryContainer = MdDarkOnTertiaryContainer,
+    background = MdDarkBackground,
+    onBackground = MdDarkOnBackground,
+    surface = MdDarkSurface,
+    surfaceContainer = MdDarkSurfaceContainer,
+    surfaceContainerHigh = MdDarkSurfaceContainerHigh,
+    onSurface = MdDarkOnSurface,
+    onSurfaceVariant = MdDarkOnSurfaceVariant,
+    outline = MdDarkOutline,
+    outlineVariant = MdDarkOutlineVariant
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = MdLightPrimary,
+    onPrimary = MdLightOnPrimary,
+    primaryContainer = MdLightPrimaryContainer,
+    onPrimaryContainer = MdLightOnPrimaryContainer,
+    secondary = MdLightSecondary,
+    onSecondary = MdLightOnSecondary,
+    secondaryContainer = MdLightSecondaryContainer,
+    onSecondaryContainer = MdLightOnSecondaryContainer,
+    tertiary = MdLightTertiary,
+    onTertiary = MdLightOnTertiary,
+    tertiaryContainer = MdLightTertiaryContainer,
+    onTertiaryContainer = MdLightOnTertiaryContainer,
+    background = MdLightBackground,
+    onBackground = MdLightOnBackground,
+    surface = MdLightSurface,
+    surfaceContainer = MdLightSurfaceContainer,
+    surfaceContainerHigh = MdLightSurfaceContainerHigh,
+    onSurface = MdLightOnSurface,
+    onSurfaceVariant = MdLightOnSurfaceVariant,
+    outline = MdLightOutline,
+    outlineVariant = MdLightOutlineVariant
 )
 
 @Composable

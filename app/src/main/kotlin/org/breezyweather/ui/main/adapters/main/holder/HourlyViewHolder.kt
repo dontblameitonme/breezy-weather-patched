@@ -16,6 +16,7 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -109,6 +110,21 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                 .forEach {
                     it.contentDescription = context.getString(R.string.action_more)
                 }
+            val chipBgColors = ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(
+                    WeatherTonalColors.primaryContainer(context, location),
+                    WeatherTonalColors.surfaceContainerHigh(context, location)
+                )
+            )
+            val isLight = ThemeManager.isLightTheme(context, location)
+            val chipTextColors = ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(
+                    WeatherTonalColors.onPrimaryContainer(context, location),
+                    WeatherTonalColors.onSurfaceVariant(isLight)
+                )
+            )
             buttonList.forEachIndexed { index, button ->
                 buttonGroup.addView(
                     MaterialButton(
@@ -119,6 +135,10 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                         text = button.name
                         isCheckable = true
                         isChecked = index == trendAdapter.selectedIndex
+                        backgroundTintList = chipBgColors
+                        setTextColor(chipTextColors)
+                        strokeWidth = 0
+                        elevation = 0f
                         setOnClickListener {
                             trendAdapter.selectedIndex = index
                             setSelectedTab(button.name)

@@ -5,7 +5,7 @@
     android:id="@+id/container_main_hourly_trend_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.ExtraLarge"
+    app:shapeAppearance="@style/ShapeAppearance.Breezy.MainCard"
     app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout

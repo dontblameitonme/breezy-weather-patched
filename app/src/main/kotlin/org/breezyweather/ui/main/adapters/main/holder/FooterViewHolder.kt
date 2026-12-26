@@ -146,7 +146,9 @@ class FooterViewHolder(
                             append(it)
                         }
                         append(stringResource(R.string.dot_separator))
-                        withLink(moreClickableLinkAnnotation) { append(stringResource(R.string.action_more)) }
+                        // Prevent CJK phrases like "查看更多" from splitting awkwardly across lines.
+                        val moreLabel = stringResource(R.string.action_more).toCharArray().joinToString("\u2060")
+                        withLink(moreClickableLinkAnnotation) { append(moreLabel) }
                     } ?: withLink(moreClickableLinkAnnotation) { append(stringResource(R.string.data_sources)) }
                 },
                 color = Color(

@@ -730,7 +730,7 @@ fun WeatherCondition(
         modifier = modifier.fillMaxWidth()
     ) {
         if (weatherCode != null) {
-            val provider = ResourcesProviderFactory.newInstance
+            val provider = remember(context) { ResourcesProviderFactory.newInstance }
             if (animated) {
                 AndroidView(
                     factory = {

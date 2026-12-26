@@ -53,7 +53,6 @@ import org.breezyweather.common.extensions.is12Hour
 import org.breezyweather.common.extensions.isRtl
 import org.breezyweather.common.extensions.toDate
 import org.breezyweather.common.extensions.windowHeightInDp
-import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.ui.theme.ThemeManager
 import java.util.Date
 import kotlin.math.PI
@@ -87,8 +86,10 @@ fun EphemerisChart(
         maxY = 90.0
     )
 
-    val timeValueFormatter = CartesianValueFormatter { _, value, _ ->
-        Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+    val timeValueFormatter = remember(location.timeZone, context) {
+        CartesianValueFormatter { _, value, _ ->
+            Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+        }
     }
 
     val lineColor = Color(context.getThemeColor(com.google.android.material.R.attr.colorOutline))
@@ -161,7 +162,8 @@ fun EphemerisChart(
         modifier = modifier
             .height(max(LINE_CHART_HEIGHT_MIN_DP.toFloat(), context.windowHeightInDp.div(4)).dp),
         scrollState = rememberVicoScrollState(scrollEnabled = false),
-        animateIn = SettingsManager.getInstance(context).isElementsAnimationEnabled
+        animationSpec = null,
+        animateIn = false
     )
 }
 

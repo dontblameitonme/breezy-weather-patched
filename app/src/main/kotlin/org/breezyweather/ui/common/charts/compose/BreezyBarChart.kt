@@ -158,8 +158,10 @@ fun BreezyBarChart(
         }
     )
 
-    val timeValueFormatter = CartesianValueFormatter { _, value, _ ->
-        Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+    val timeValueFormatter = remember(location.timeZone, context) {
+        CartesianValueFormatter { _, value, _ ->
+            Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+        }
     }
 
     CartesianChartHost(
@@ -213,7 +215,8 @@ fun BreezyBarChart(
         modifier = modifier
             .height(max(BAR_CHART_HEIGHT_MIN_DP.toFloat(), context.windowHeightInDp.div(4)).dp),
         scrollState = rememberVicoScrollState(scrollEnabled = false),
-        animateIn = SettingsManager.getInstance(context).isElementsAnimationEnabled
+        animationSpec = null,
+        animateIn = false
     )
 }
 

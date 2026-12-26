@@ -35,7 +35,6 @@ import org.breezyweather.ui.common.adapters.ButtonAdapter
 import org.breezyweather.ui.common.widgets.trend.TrendLayoutManager
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.main.adapters.trend.DailyTrendAdapter
-import org.breezyweather.ui.main.widgets.TrendRecyclerViewScrollBar
 import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 
@@ -45,11 +44,9 @@ class DailyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     private val subtitle: TextView = itemView.findViewById(R.id.daily_block_subtitle)
     private val buttonGroup: MaterialButtonGroup = itemView.findViewById(R.id.daily_block_button_group)
     private val trendRecyclerView: TrendRecyclerView = itemView.findViewById(R.id.daily_block_trendRecyclerView)
-    private val scrollBar = TrendRecyclerViewScrollBar()
 
     init {
         trendRecyclerView.setHasFixedSize(true)
-        trendRecyclerView.addItemDecoration(scrollBar)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -166,6 +163,5 @@ class DailyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         weather.todayIndex?.let { todayIndex ->
             trendRecyclerView.scrollToPosition(todayIndex)
         }
-        scrollBar.resetColor(palette.surfaceContainer, palette.trendScrollHighlight)
     }
 }

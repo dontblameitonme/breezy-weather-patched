@@ -188,8 +188,10 @@ fun BreezyLineChart(
         }
     )
 
-    val timeValueFormatter = CartesianValueFormatter { _, value, _ ->
-        Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+    val timeValueFormatter = remember(location.timeZone, context) {
+        CartesianValueFormatter { _, value, _ ->
+            Date(value.toLong()).getFormattedTime(location, context, context.is12Hour)
+        }
     }
 
     // Reuses the same item placer a top HorizontalAxis would use, so icon spacing matches what
@@ -302,7 +304,8 @@ fun BreezyLineChart(
         modifier = modifier
             .height(max(LINE_CHART_HEIGHT_MIN_DP.toFloat(), context.windowHeightInDp.div(4)).dp),
         scrollState = rememberVicoScrollState(scrollEnabled = false),
-        animateIn = SettingsManager.getInstance(context).isElementsAnimationEnabled
+        animationSpec = null,
+        animateIn = false
     )
 }
 

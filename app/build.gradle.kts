@@ -24,8 +24,8 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.dontblameitonme.weather"
-        versionCode = 60205
-        versionName = "6.2.3-patched.5"
+        versionCode = 60206
+        versionName = "6.2.3-patched.6"
 
         buildConfigField("String", "COMMIT_COUNT", "\"${getCommitCount()}\"")
         buildConfigField("String", "COMMIT_SHA", "\"${getGitSha()}\"")

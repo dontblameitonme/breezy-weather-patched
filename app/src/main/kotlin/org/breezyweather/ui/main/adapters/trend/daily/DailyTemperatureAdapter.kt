@@ -283,7 +283,7 @@ class DailyTemperatureAdapter(
                         valueWidth = UnitWidth.NARROW,
                         unitWidth = UnitWidth.NARROW
                     ),
-                    activity.getString(R.string.temperature_normal_short),
+                    null,
                     TrendRecyclerView.KeyLine.ContentPosition.ABOVE_LINE
                 )
             )
@@ -296,7 +296,7 @@ class DailyTemperatureAdapter(
                         valueWidth = UnitWidth.NARROW,
                         unitWidth = UnitWidth.NARROW
                     ),
-                    activity.getString(R.string.temperature_normal_short),
+                    null,
                     TrendRecyclerView.KeyLine.ContentPosition.BELOW_LINE
                 )
             )

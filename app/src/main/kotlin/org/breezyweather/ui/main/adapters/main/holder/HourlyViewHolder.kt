@@ -34,7 +34,6 @@ import org.breezyweather.ui.common.adapters.ButtonAdapter
 import org.breezyweather.ui.common.widgets.trend.TrendLayoutManager
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.main.adapters.trend.HourlyTrendAdapter
-import org.breezyweather.ui.main.widgets.TrendRecyclerViewScrollBar
 import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 
@@ -44,11 +43,9 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     private val subtitle: TextView = itemView.findViewById(R.id.hourly_block_subtitle)
     private val buttonGroup: MaterialButtonGroup = itemView.findViewById(R.id.hourly_block_button_group)
     private val trendRecyclerView: TrendRecyclerView = itemView.findViewById(R.id.hourly_block_trendRecyclerView)
-    private val scrollBar: TrendRecyclerViewScrollBar = TrendRecyclerViewScrollBar()
 
     init {
         trendRecyclerView.setHasFixedSize(true)
-        trendRecyclerView.addItemDecoration(scrollBar)
     }
 
     override fun onBindView(
@@ -161,7 +158,5 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         trendRecyclerView.setKeyLineVisibility(
             SettingsManager.getInstance(context).isTrendHorizontalLinesEnabled
         )
-
-        scrollBar.resetColor(palette.surfaceContainer, palette.trendScrollHighlight)
     }
 }

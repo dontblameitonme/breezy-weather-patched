@@ -33,6 +33,7 @@ import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
@@ -139,31 +140,23 @@ class DailyTemperatureAdapter(
                 100f,
                 0f
             )
-            val themeColors = ThemeManager
-                .getInstance(itemView.context)
-                .weatherThemeDelegate
-                .getThemeColors(
-                    itemView.context,
-                    WeatherViewController.getWeatherKind(location),
-                    WeatherViewController.isDaylight(location)
-                )
-            val lightTheme = ThemeManager.isLightTheme(itemView.context, location)
+            val palette = WeatherMonetPalette.of(itemView.context, location)
             mPolylineAndHistogramView.setLineColors(
-                themeColors[1],
-                themeColors[2],
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline)
+                palette.primary,
+                palette.trendLowLine,
+                palette.chartDivider
             )
             mPolylineAndHistogramView.setShadowColors(
-                themeColors[1],
-                themeColors[2],
-                lightTheme
+                palette.primary,
+                palette.trendLowLine,
+                palette.isLight
             )
             mPolylineAndHistogramView.setTextColors(
-                activity.getThemeColor(R.attr.colorTitleText),
-                activity.getThemeColor(R.attr.colorBodyText),
-                activity.getThemeColor(R.attr.colorPrecipitationProbability)
+                palette.onSurface,
+                palette.onSurfaceVariant,
+                palette.primary
             )
-            mPolylineAndHistogramView.setHistogramAlpha(if (lightTheme) 0.2f else 0.5f)
+            mPolylineAndHistogramView.setHistogramAlpha(if (palette.isLight) 0.2f else 0.45f)
             dailyItem.setNightIconDrawable(
                 daily.night?.weatherCode?.let { ResourceHelper.getWeatherIcon(mResourceProvider, it, false) },
                 missingIconVisibility = View.INVISIBLE

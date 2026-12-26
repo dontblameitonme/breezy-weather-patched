@@ -18,21 +18,21 @@ package org.breezyweather.ui.main.adapters.main.holder
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.annotation.CallSuper
 import androidx.annotation.ColorInt
-import androidx.core.graphics.ColorUtils
+import androidx.core.widget.ImageViewCompat
 import breezyweather.domain.location.model.Location
 import com.google.android.material.card.MaterialCardView
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
-import org.breezyweather.common.extensions.dpToPx
-import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
-import org.breezyweather.ui.theme.weatherView.WeatherView
-import org.breezyweather.ui.theme.weatherView.WeatherViewController
 
 @SuppressLint("ObjectAnimatorBinding")
 abstract class AbstractMainCardViewHolder(
@@ -50,20 +50,30 @@ abstract class AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
         mLocation = location
+        val palette = WeatherMonetPalette.of(context, location)
         if (itemView is MaterialCardView) {
-            val isLight = ThemeManager.isLightTheme(context, location)
             (itemView as MaterialCardView).apply {
                 elevation = 0f
                 cardElevation = 0f
-                strokeWidth = context.dpToPx(0.75f).toInt().coerceAtLeast(1)
-                strokeColor = if (isLight) {
-                    ColorUtils.setAlphaComponent(Color.BLACK, 14)
-                } else {
-                    ColorUtils.setAlphaComponent(Color.WHITE, 22)
-                }
-                setCardBackgroundColor(WeatherTonalColors.surfaceContainer(context, location))
+                strokeWidth = 0
+                setCardBackgroundColor(palette.surfaceContainer)
             }
         }
+        // Keep all standard card header titles/icons harmonized with Monet onSurfaceVariant/onSurface
+        itemView.findViewById<TextView>(R.id.title)?.setTextColor(palette.onSurfaceVariant)
+        itemView.findViewById<ImageView>(R.id.title_icon)?.let {
+            ImageViewCompat.setImageTintList(it, ColorStateList.valueOf(palette.onSurfaceVariant))
+        }
+        itemView.findViewById<TextView>(R.id.daily_block_title)?.setTextColor(palette.onSurface)
+        itemView.findViewById<ImageView>(R.id.daily_block_title_icon)?.let {
+            ImageViewCompat.setImageTintList(it, ColorStateList.valueOf(palette.onSurfaceVariant))
+        }
+        itemView.findViewById<TextView>(R.id.hourly_block_title)?.setTextColor(palette.onSurface)
+        itemView.findViewById<ImageView>(R.id.hourly_block_title_icon)?.let {
+            ImageViewCompat.setImageTintList(it, ColorStateList.valueOf(palette.onSurfaceVariant))
+        }
+        itemView.findViewById<TextView>(R.id.nowcasting_block_title)?.setTextColor(palette.onSurface)
+
         val params = itemView.layoutParams as MarginLayoutParams
         val horizontalMargin = context.resources.getDimensionPixelSize(R.dimen.normal_margin)
         val verticalMargin = context.resources.getDimensionPixelSize(R.dimen.small_margin) / 2
@@ -102,130 +112,42 @@ abstract class AbstractMainCardViewHolder(
 }
 
 /**
- * Computes weather-harmonized Material Design 3 tonal surface colors matching DESIGN.md.
- * Uses translucent atmospheric tones over the live WeatherView sky so cards never collapse
- * into dead black boxes against bright blue night or warm sunny backgrounds.
+ * Delegates to Google Material Design 3 `SchemeTonalSpot` Monet palette (`WeatherMonetPalette`).
  */
 object WeatherTonalColors {
     @ColorInt
-    private fun skySeed(context: Context, location: Location): Int {
-        val kind = WeatherViewController.getWeatherKind(location)
-        val isDay = WeatherViewController.isDaylight(location)
-        // MeteorShowerImplementor.themeColor is very dark (#141C2C) while the rendered sky
-        // gradient is rich cobalt-indigo (#364277). Match the actual visible sky tone.
-        if (kind == WeatherView.WEATHER_KIND_CLEAR && !isDay) {
-            return Color.rgb(54, 66, 119)
-        }
-        val delegate = ThemeManager.getInstance(context).weatherThemeDelegate
-        return delegate.getBackgroundColor(context, kind, isDay)
-    }
+    fun surfaceContainer(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).surfaceContainer
 
     @ColorInt
-    private fun normalizeSeed(
-        @ColorInt color: Int,
-        minValue: Float = 0f,
-        maxValue: Float = 1f,
-        maxSat: Float = 1f,
-    ): Int {
-        val hsv = FloatArray(3)
-        Color.colorToHSV(color, hsv)
-        hsv[1] = hsv[1].coerceAtMost(maxSat)
-        hsv[2] = hsv[2].coerceIn(minValue, maxValue)
-        return Color.HSVToColor(hsv)
-    }
+    fun surfaceContainerHigh(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).surfaceContainerHigh
 
     @ColorInt
-    fun surfaceContainer(context: Context, location: Location): Int {
-        val isLight = ThemeManager.isLightTheme(context, location)
-        val raw = skySeed(context, location)
-        if (raw == Color.TRANSPARENT) {
-            return ColorUtils.setAlphaComponent(
-                Color.parseColor(if (isLight) "#F7F2EE" else "#202430"),
-                if (isLight) 232 else 208
-            )
-        }
-        val base = if (isLight) {
-            val seed = normalizeSeed(raw, minValue = 0.85f, maxValue = 0.96f, maxSat = 0.35f)
-            ColorUtils.blendARGB(Color.WHITE, seed, 0.22f)
-        } else {
-            val seed = normalizeSeed(raw, minValue = 0.30f, maxValue = 0.44f, maxSat = 0.50f)
-            ColorUtils.blendARGB(Color.parseColor("#111624"), seed, 0.58f)
-        }
-        return ColorUtils.setAlphaComponent(base, if (isLight) 232 else 204)
-    }
+    fun primaryContainer(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).primaryContainer
 
     @ColorInt
-    fun surfaceContainerHigh(context: Context, location: Location): Int {
-        val isLight = ThemeManager.isLightTheme(context, location)
-        return if (isLight) {
-            ColorUtils.setAlphaComponent(Color.BLACK, 16)
-        } else {
-            ColorUtils.setAlphaComponent(Color.WHITE, 28)
-        }
-    }
+    fun onPrimaryContainer(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).onPrimaryContainer
 
     @ColorInt
-    fun primaryContainer(context: Context, location: Location): Int {
-        val isLight = ThemeManager.isLightTheme(context, location)
-        val raw = skySeed(context, location)
-        if (raw == Color.TRANSPARENT) {
-            return Color.parseColor(if (isLight) "#D8E2FF" else "#B4C8FF")
-        }
-        val hsv = FloatArray(3)
-        Color.colorToHSV(raw, hsv)
-        if (isLight) {
-            hsv[1] = hsv[1].coerceIn(0.22f, 0.40f)
-            hsv[2] = 0.94f
-        } else {
-            // Luminous pastel M3 primary container stands out cleanly on dark tonal cards
-            hsv[1] = hsv[1].coerceIn(0.26f, 0.38f)
-            hsv[2] = 0.93f
-        }
-        return Color.HSVToColor(hsv)
-    }
+    fun secondaryContainer(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).secondaryContainer
 
     @ColorInt
-    fun onPrimaryContainer(context: Context, location: Location): Int {
-        val bg = primaryContainer(context, location)
-        return if (ColorUtils.calculateLuminance(bg) > 0.36) {
-            val hsv = FloatArray(3)
-            Color.colorToHSV(bg, hsv)
-            hsv[1] = (hsv[1] + 0.30f).coerceAtMost(0.75f)
-            hsv[2] = 0.22f
-            Color.HSVToColor(hsv)
-        } else {
-            Color.parseColor("#FFFFFF")
-        }
-    }
+    fun onSecondaryContainer(context: Context, location: Location): Int =
+        WeatherMonetPalette.of(context, location).onSecondaryContainer
 
     @ColorInt
-    fun onSurfaceVariant(isLight: Boolean): Int {
-        return Color.parseColor(if (isLight) "#44474E" else "#E2E6F2")
-    }
+    fun onSurfaceVariant(isLight: Boolean): Int =
+        Color.parseColor(if (isLight) "#43474E" else "#C7C5D0")
 
     @ColorInt
-    fun alertContainer(@ColorInt alertColor: Int, isLight: Boolean): Int {
-        val base = if (isLight) {
-            val seed = normalizeSeed(alertColor, minValue = 0.72f, maxValue = 0.90f, maxSat = 0.55f)
-            ColorUtils.blendARGB(Color.WHITE, seed, 0.22f)
-        } else {
-            val seed = normalizeSeed(alertColor, minValue = 0.38f, maxValue = 0.56f, maxSat = 0.58f)
-            ColorUtils.blendARGB(Color.parseColor("#131826"), seed, 0.52f)
-        }
-        return ColorUtils.setAlphaComponent(base, if (isLight) 232 else 212)
-    }
+    fun alertContainer(@ColorInt alertColor: Int, isLight: Boolean): Int =
+        WeatherMonetPalette.alertColors(alertColor, isLight).first
 
     @ColorInt
-    fun alertAccent(@ColorInt alertColor: Int, isLight: Boolean): Int {
-        val hsv = FloatArray(3)
-        Color.colorToHSV(alertColor, hsv)
-        if (isLight) {
-            hsv[1] = hsv[1].coerceAtMost(0.80f)
-            hsv[2] = hsv[2].coerceAtMost(0.58f)
-        } else {
-            hsv[1] = hsv[1].coerceAtMost(0.50f)
-            hsv[2] = hsv[2].coerceAtLeast(0.92f)
-        }
-        return Color.HSVToColor(hsv)
-    }
+    fun alertAccent(@ColorInt alertColor: Int, isLight: Boolean): Int =
+        WeatherMonetPalette.alertColors(alertColor, isLight).second
 }

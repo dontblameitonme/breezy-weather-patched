@@ -21,8 +21,10 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
+import androidx.annotation.ColorInt
 import androidx.annotation.Size
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -42,6 +44,11 @@ class MaterialWeatherView(
         private set
     private var mDaytime = false
     private var mDarkMode = false
+    private var mBackgroundStyle = WeatherView.BACKGROUND_STYLE_SOLID
+    @ColorInt private var mSurfaceColor = Color.TRANSPARENT
+    @ColorInt private var mSkyTopColor = Color.TRANSPARENT
+    @ColorInt private var mSkyMidColor = Color.TRANSPARENT
+    private var mPaletteIsLight = false
     private var mFirstCardMarginTop = 0
     private var mGravitySensorEnabled: Boolean = true
     private var mAnimate: Boolean = true
@@ -126,6 +133,32 @@ class MaterialWeatherView(
 
     // interface.
     // weather view.
+    override fun setBackgroundStyle(@WeatherView.BackgroundStyleRule style: Int) {
+        if (mBackgroundStyle == style) return
+        mBackgroundStyle = style
+        mCurrentView?.setBackdrop(style, mSurfaceColor, mSkyTopColor, mSkyMidColor, mPaletteIsLight)
+    }
+
+    override fun setBackgroundPalette(
+        @ColorInt surfaceColor: Int,
+        @ColorInt skyTopColor: Int,
+        @ColorInt skyMidColor: Int,
+        isLight: Boolean,
+    ) {
+        if (mSurfaceColor == surfaceColor &&
+            mSkyTopColor == skyTopColor &&
+            mSkyMidColor == skyMidColor &&
+            mPaletteIsLight == isLight
+        ) {
+            return
+        }
+        mSurfaceColor = surfaceColor
+        mSkyTopColor = skyTopColor
+        mSkyMidColor = skyMidColor
+        mPaletteIsLight = isLight
+        mCurrentView?.setBackdrop(mBackgroundStyle, surfaceColor, skyTopColor, skyMidColor, isLight)
+    }
+
     override fun setWeather(
         @WeatherKindRule weatherKind: Int,
         daytime: Boolean,
@@ -157,6 +190,7 @@ class MaterialWeatherView(
         mPreviousView = mCurrentView
         mCurrentView = prev
         mCurrentView?.let {
+            it.setBackdrop(mBackgroundStyle, mSurfaceColor, mSkyTopColor, mSkyMidColor, mPaletteIsLight)
             it.update(weatherKind, daytime, mGravitySensorEnabled, mAnimate)
             it.drawable = mDrawable
         } ?: run {
@@ -168,7 +202,9 @@ class MaterialWeatherView(
                 mPreviousView?.scrollRate ?: 0f,
                 mGravitySensorEnabled,
                 mAnimate
-            )
+            ).apply {
+                setBackdrop(mBackgroundStyle, mSurfaceColor, mSkyTopColor, mSkyMidColor, mPaletteIsLight)
+            }
             addView(mCurrentView)
         }
 

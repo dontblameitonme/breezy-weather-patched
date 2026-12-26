@@ -68,10 +68,8 @@ import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getMinutelyDescription
 import org.breezyweather.domain.weather.model.getMinutelyTitle
 import org.breezyweather.ui.common.charts.views.SpecificHorizontalAxisItemPlacer
-import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
-import org.breezyweather.ui.theme.weatherView.WeatherView
-import org.breezyweather.ui.theme.weatherView.WeatherViewController
 import org.breezyweather.unit.precipitation.Precipitation.Companion.micrometers
 import org.breezyweather.unit.precipitation.Precipitation.Companion.millimeters
 import java.util.Date
@@ -97,8 +95,10 @@ class PrecipitationNowcastViewHolder(parent: ViewGroup) : AbstractMainCardViewHo
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
         val weather = location.weather ?: return
+        val palette = WeatherMonetPalette.of(context, location)
         titleView.text = weather.getMinutelyTitle(context)
         subtitle.text = weather.getMinutelyDescription(context, location)
+        subtitle.setTextColor(palette.onSurfaceVariant)
 
         val minutelyList = weather.minutelyForecast
         val minX = minutelyList.first().date.time
@@ -148,15 +148,8 @@ class PrecipitationNowcastViewHolder(parent: ViewGroup) : AbstractMainCardViewHo
         }
 
         val isTrendHorizontalLinesEnabled = SettingsManager.getInstance(context).isTrendHorizontalLinesEnabled
-        val lineColor = Color(context.getThemeColor(com.google.android.material.R.attr.colorOutline))
-        val labelColor = ContextCompat.getColor(
-            context,
-            if (ThemeManager.isLightTheme(context, location)) {
-                R.color.colorTextGrey
-            } else {
-                R.color.colorTextGrey2nd
-            }
-        )
+        val lineColor = Color(palette.chartDivider)
+        val labelColor = palette.onSurfaceVariant
 
         val cartesianLayerRangeProvider = CartesianLayerRangeProvider.fixed(
             minX = minX.toDouble(),
@@ -165,9 +158,9 @@ class PrecipitationNowcastViewHolder(parent: ViewGroup) : AbstractMainCardViewHo
         )
         val marker = DefaultCartesianMarker(
             label = TextComponent(
-                color = context.getThemeColor(com.google.android.material.R.attr.colorOnPrimary),
+                color = palette.onPrimary,
                 background = ShapeComponent(
-                    fill = Fill(context.getThemeColor(androidx.appcompat.R.attr.colorPrimary)),
+                    fill = Fill(palette.primary),
                     CorneredShape.Pill,
                     shadow = Shadow(
                         radiusDp = LABEL_BACKGROUND_SHADOW_RADIUS_DP,
@@ -196,16 +189,7 @@ class PrecipitationNowcastViewHolder(parent: ViewGroup) : AbstractMainCardViewHo
             ColumnCartesianLayer(
                 ColumnCartesianLayer.ColumnProvider.series(
                     LineComponent(
-                        fill = Fill(
-                            ThemeManager
-                                .getInstance(context)
-                                .weatherThemeDelegate
-                                .getThemeColors(
-                                    context,
-                                    WeatherView.WEATHER_KIND_RAINY,
-                                    WeatherViewController.isDaylight(location) && !context.isDarkMode
-                                )[0]
-                        ),
+                        fill = Fill(palette.primary),
                         thicknessDp = 500f,
                         shape = CorneredShape.rounded(allPercent = 15)
                     )

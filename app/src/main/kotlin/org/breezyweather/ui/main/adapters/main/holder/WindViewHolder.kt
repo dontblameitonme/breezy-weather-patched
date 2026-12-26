@@ -23,6 +23,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.widget.ImageViewCompat
 import breezyweather.domain.location.model.Location
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
@@ -32,6 +33,7 @@ import org.breezyweather.common.utils.UnitUtils
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getDirection
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 
@@ -51,9 +53,11 @@ class WindViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
-        windDirectionView.imageTintList = ColorStateList.valueOf(
-            WeatherTonalColors.primaryContainer(context, location)
-        )
+        val palette = WeatherMonetPalette.of(context, location)
+        windSpeedValueView.setTextColor(palette.onSurface)
+        windDetailView.setTextColor(palette.onSurfaceVariant)
+        ImageViewCompat.setImageTintList(windDirectionView, ColorStateList.valueOf(palette.primary))
+        windDirectionView.alpha = 0.16f
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.wind))
 

@@ -35,7 +35,7 @@ import org.breezyweather.ui.common.widgets.trend.TrendLayoutManager
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
 import org.breezyweather.ui.main.adapters.trend.HourlyTrendAdapter
 import org.breezyweather.ui.main.widgets.TrendRecyclerViewScrollBar
-import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 
 class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
@@ -63,6 +63,8 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
         val weather = location.weather ?: return
+        val palette = WeatherMonetPalette.of(context, location)
+        subtitle.setTextColor(palette.onSurfaceVariant)
 
         if (weather.current?.hourlyForecast.isNullOrEmpty()) {
             subtitle.visibility = View.GONE
@@ -113,16 +115,15 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             val chipBgColors = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                 intArrayOf(
-                    WeatherTonalColors.primaryContainer(context, location),
-                    WeatherTonalColors.surfaceContainerHigh(context, location)
+                    palette.secondaryContainer,
+                    palette.surfaceContainerHigh
                 )
             )
-            val isLight = ThemeManager.isLightTheme(context, location)
             val chipTextColors = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                 intArrayOf(
-                    WeatherTonalColors.onPrimaryContainer(context, location),
-                    WeatherTonalColors.onSurfaceVariant(isLight)
+                    palette.onSecondaryContainer,
+                    palette.onSurfaceVariant
                 )
             )
             buttonList.forEachIndexed { index, button ->
@@ -154,20 +155,13 @@ class HourlyViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             }
         }
         trendRecyclerView.layoutManager = TrendLayoutManager(context)
-        trendRecyclerView.setLineColor(
-            context.getThemeColor(com.google.android.material.R.attr.colorOutline)
-        )
-        trendRecyclerView.setTextColor(
-            ContextCompat.getColor(
-                context,
-                if (ThemeManager.isLightTheme(context, location)) R.color.colorTextGrey else R.color.colorTextGrey2nd
-            )
-        )
+        trendRecyclerView.setLineColor(palette.chartDivider)
+        trendRecyclerView.setTextColor(palette.onSurfaceVariant)
         trendRecyclerView.adapter = trendAdapter
         trendRecyclerView.setKeyLineVisibility(
             SettingsManager.getInstance(context).isTrendHorizontalLinesEnabled
         )
 
-        scrollBar.resetColor(activity)
+        scrollBar.resetColor(palette.surfaceContainer, palette.trendScrollHighlight)
     }
 }

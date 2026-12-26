@@ -28,6 +28,7 @@ import android.view.ViewGroup
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -60,6 +61,7 @@ import org.breezyweather.ui.main.adapters.main.ViewType
 import org.breezyweather.ui.main.layouts.MainLayoutManager
 import org.breezyweather.ui.main.utils.MainModuleUtils
 import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.ResourcesProviderFactory
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.ui.theme.weatherView.WeatherView
@@ -79,6 +81,8 @@ class HomeFragment : MainModuleFragment() {
     private val previewOffset = EqualtableLiveData(0)
     private var callback: Callback? = null
     private var lastCurrentLocation: Location? = null
+    private var lastBackgroundStyle: Int? = null
+    private var lastMainBackgroundEnabled: Boolean? = null
 
     interface Callback {
         fun onEditIconClicked()
@@ -125,6 +129,13 @@ class HomeFragment : MainModuleFragment() {
     override fun onResume() {
         super.onResume()
         weatherView.setDrawable(!isHidden)
+        val settings = SettingsManager.getInstance(requireContext())
+        if (lastBackgroundStyle != null &&
+            (lastBackgroundStyle != settings.weatherBackgroundStyle.value ||
+                lastMainBackgroundEnabled != settings.mainScreenBackgroundEnabled)
+        ) {
+            updateViews()
+        }
     }
 
     override fun onPause() {
@@ -402,11 +413,18 @@ class HomeFragment : MainModuleFragment() {
     private fun updatePreviewSubviews() {
         val location = viewModel.getValidLocation(previewOffset.value)
         val daylight = WeatherViewController.isDaylight(location)
-        val backgroundWeatherKind = if (SettingsManager.getInstance(requireContext()).mainScreenBackgroundEnabled) {
+        val settings = SettingsManager.getInstance(requireContext())
+        val mainBgEnabled = settings.mainScreenBackgroundEnabled
+        val bgStyle = settings.weatherBackgroundStyle.value
+        val backgroundWeatherKind = if (mainBgEnabled) {
             WeatherViewController.getWeatherKind(location)
         } else {
             WeatherView.WEATHER_KIND_NULL
         }
+        lastBackgroundStyle = bgStyle
+        lastMainBackgroundEnabled = mainBgEnabled
+
+        val palette = WeatherMonetPalette.of(requireContext(), location)
 
         // Show "current position" icon:
         // - On the left on mobile because it might not be visible on small displays otherwise
@@ -416,17 +434,21 @@ class HomeFragment : MainModuleFragment() {
             (location?.getPlace(requireContext()) ?: "") +
             (if (location?.isCurrentPosition == true && requireContext().isTabletDevice) " ⊙" else "")
 
+        binding.toolbar.setTitleTextColor(palette.onSurface)
+        binding.toolbar.navigationIcon?.mutate()?.let { DrawableCompat.setTint(it, palette.onSurface) }
+        binding.toolbar.overflowIcon?.mutate()?.let { DrawableCompat.setTint(it, palette.onSurface) }
+        for (i in 0 until binding.toolbar.menu.size()) {
+            binding.toolbar.menu.getItem(i).icon?.mutate()?.let { DrawableCompat.setTint(it, palette.onSurface) }
+        }
+        binding.indicator.setCurrentIndicatorColor(palette.onSurface)
+        binding.indicator.setIndicatorColor(ColorUtils.setAlphaComponent(palette.onSurface, 110))
+        binding.emptyText.setTextColor(palette.onSurfaceVariant)
+
         weatherView.setWeather(backgroundWeatherKind, daylight, requireContext().isDarkMode)
-        binding.refreshLayout.setColorSchemeColors(
-            ThemeManager
-                .getInstance(requireContext())
-                .weatherThemeDelegate
-                .getThemeColors(
-                    requireContext(),
-                    WeatherViewController.getWeatherKind(location),
-                    daylight
-                )[0]
-        )
+        weatherView.setBackgroundStyle(bgStyle)
+        weatherView.setBackgroundPalette(palette.surface, palette.skyTop, palette.skyMid, palette.isLight)
+        binding.refreshLayout.setProgressBackgroundColorSchemeColor(palette.surfaceContainerHigh)
+        binding.refreshLayout.setColorSchemeColors(palette.primary)
     }
 
     private fun setRefreshing(isRefreshing: Boolean) {

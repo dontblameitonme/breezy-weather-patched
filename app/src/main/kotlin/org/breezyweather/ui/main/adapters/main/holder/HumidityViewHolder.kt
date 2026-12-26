@@ -23,6 +23,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.ViewCompat
+import androidx.core.widget.ImageViewCompat
 import breezyweather.domain.location.model.Location
 import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
@@ -31,6 +33,7 @@ import org.breezyweather.common.extensions.formatPercent
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.settings.SettingsManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 
@@ -41,6 +44,7 @@ class HumidityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     private val wavesBackgroundView: ImageView = itemView.findViewById(R.id.waves_background)
     private val dewPointCircleView: View = itemView.findViewById(R.id.dew_point_circle)
     private val dewPointValueView: TextView = itemView.findViewById(R.id.dew_point_value)
+    private val dewPointTitleView: TextView = itemView.findViewById(R.id.dew_point_title)
 
     override fun onBindView(
         activity: BreezyActivity,
@@ -51,11 +55,13 @@ class HumidityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
-        val badgeBg = WeatherTonalColors.primaryContainer(context, location)
-        val badgeFg = WeatherTonalColors.onPrimaryContainer(context, location)
-        dewPointCircleView.backgroundTintList = ColorStateList.valueOf(badgeBg)
-        dewPointValueView.setTextColor(badgeFg)
-        wavesBackgroundView.imageTintList = ColorStateList.valueOf(badgeBg)
+        val palette = WeatherMonetPalette.of(context, location)
+        humidityValueView.setTextColor(palette.onSurface)
+        dewPointTitleView.setTextColor(palette.onSurfaceVariant)
+        dewPointValueView.setTextColor(palette.onPrimaryContainer)
+        ViewCompat.setBackgroundTintList(dewPointCircleView, ColorStateList.valueOf(palette.primaryContainer))
+        ImageViewCompat.setImageTintList(wavesBackgroundView, ColorStateList.valueOf(palette.primary))
+        wavesBackgroundView.alpha = 0.14f
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.humidity))
         location.weather!!.current?.let { current ->

@@ -28,6 +28,7 @@ import org.breezyweather.common.extensions.toCalendarWithTimeZone
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.UnitUtils
 import org.breezyweather.common.utils.helpers.IntentHelper
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 import java.util.Calendar
@@ -47,6 +48,10 @@ class PrecipitationViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         itemAnimationEnabled: Boolean,
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
+
+        val palette = WeatherMonetPalette.of(context, location)
+        precipitationValueView.setTextColor(palette.onSurface)
+        precipitationAmountView.setTextColor(palette.onSurfaceVariant)
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.precipitation))
         location.weather?.let { weather ->

@@ -30,7 +30,8 @@ import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.weather.model.getWeek
 import org.breezyweather.domain.weather.model.isToday
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerViewAdapter
 import org.breezyweather.ui.common.widgets.trend.item.DailyTrendItemView
 import java.util.Date
@@ -75,8 +76,8 @@ abstract class AbsDailyTrendAdapter(
             dailyItem.setDateText(daily.date.getFormattedShortDayAndMonth(location, context))
             val useAccentColorForDate = daily.isToday(location) || daily.date > Date()
             dailyItem.setTextColor(
-                activity.getThemeColor(if (useAccentColorForDate) R.attr.colorTitleText else R.attr.colorBodyText),
-                activity.getThemeColor(if (useAccentColorForDate) R.attr.colorBodyText else R.attr.colorCaptionText)
+                if (useAccentColorForDate) WeatherMonetPalette.of(context, location).onSurface else WeatherMonetPalette.of(context, location).onSurfaceVariant,
+                WeatherMonetPalette.of(context, location).onSurfaceVariant
             )
         }
 

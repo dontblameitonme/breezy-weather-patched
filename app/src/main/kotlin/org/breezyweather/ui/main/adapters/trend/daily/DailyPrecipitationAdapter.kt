@@ -31,7 +31,8 @@ import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.domain.weather.model.getHalfDayPrecipitationColor
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.chart.DoubleHistogramView
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
@@ -106,10 +107,10 @@ class DailyPrecipitationAdapter(
             mDoubleHistogramView.setLineColors(
                 daily.day?.precipitation?.getHalfDayPrecipitationColor(activity) ?: Color.TRANSPARENT,
                 daily.night?.precipitation?.getHalfDayPrecipitationColor(activity) ?: Color.TRANSPARENT,
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline)
+                WeatherMonetPalette.of(itemView.context, location).chartDivider
             )
             mDoubleHistogramView.setTextColors(
-                activity.getThemeColor(R.attr.colorBodyText)
+                WeatherMonetPalette.of(itemView.context, location).onSurfaceVariant
             )
             mDoubleHistogramView.setHistogramAlphas(1f, 0.5f)
             dailyItem.setNightIconDrawable(

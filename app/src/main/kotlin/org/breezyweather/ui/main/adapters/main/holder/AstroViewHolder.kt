@@ -38,10 +38,9 @@ import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.ui.common.widgets.astro.MoonPhaseView
 import org.breezyweather.ui.common.widgets.astro.SunMoonView
-import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
-import org.breezyweather.ui.theme.weatherView.WeatherView
 import java.util.Calendar
 import java.util.Date
 import java.util.TimeZone
@@ -81,13 +80,10 @@ abstract class AstroViewHolder(parent: ViewGroup, val isSun: Boolean) : Abstract
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
         mWeather = location.weather!!
-        val themeColors = ThemeManager.getInstance(context)
-            .weatherThemeDelegate
-            .getThemeColors(
-                context,
-                WeatherView.WEATHER_KIND_CLEAR,
-                isSun
-            )
+        val palette = WeatherMonetPalette.of(context, location)
+        riseTimeView.setTextColor(palette.onSurfaceVariant)
+        setTimeView.setTextColor(palette.onSurfaceVariant)
+        descriptionView.setTextColor(palette.onSurfaceVariant)
 
         titleView.setText(if (isSun) R.string.ephemeris_sun else R.string.ephemeris_moon)
         titleIconView.setImageDrawable(
@@ -122,21 +118,17 @@ abstract class AstroViewHolder(parent: ViewGroup, val isSun: Boolean) : Abstract
         mSunMoonView.setDrawable(
             if (isSun) ResourceHelper.getSunDrawable(provider) else ResourceHelper.getMoonDrawable(provider)
         )
-        if (ThemeManager.isLightTheme(context, location)) {
-            mSunMoonView.setColors(
-                themeColors[0],
-                ColorUtils.setAlphaComponent(themeColors[1], (0.66 * 255).toInt()),
-                context.getThemeColor(R.attr.colorMainCardBackground),
-                true
-            )
+        val pathColor = if (isSun) {
+            if (palette.isLight) android.graphics.Color.rgb(0xC9, 0x8A, 0x2E) else android.graphics.Color.rgb(0xF2, 0xC6, 0x7C)
         } else {
-            mSunMoonView.setColors(
-                themeColors[2],
-                ColorUtils.setAlphaComponent(themeColors[2], (0.5 * 255).toInt()),
-                context.getThemeColor(R.attr.colorMainCardBackground),
-                false
-            )
+            palette.primary
         }
+        mSunMoonView.setColors(
+            pathColor,
+            ColorUtils.setAlphaComponent(palette.outlineVariant, if (palette.isLight) 160 else 130),
+            palette.surfaceContainer,
+            palette.isLight
+        )
         if (itemAnimationEnabled) {
             mSunMoonView.setTime(mStartTime, mEndTime, mStartTime)
             mSunMoonView.setIndicatorRotation(0f)

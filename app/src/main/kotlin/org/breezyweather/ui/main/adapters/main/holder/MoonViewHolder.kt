@@ -34,6 +34,7 @@ import org.breezyweather.common.extensions.getFormattedTime
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.extensions.is12Hour
 import org.breezyweather.domain.weather.model.getDescription
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import java.util.Date
 
@@ -56,10 +57,11 @@ class MoonViewHolder(parent: ViewGroup) : AstroViewHolder(parent, isSun = false)
             if (moonPhase.isValid) {
                 descriptionView.visibility = View.VISIBLE
                 descriptionIconView.visibility = View.VISIBLE
+                val palette = WeatherMonetPalette.of(context, location)
                 descriptionIconView.setColor(
-                    ContextCompat.getColor(context, R.color.colorTextLight2nd),
-                    ContextCompat.getColor(context, R.color.colorTextDark2nd),
-                    context.getThemeColor(R.attr.colorBodyText)
+                    palette.onSurfaceVariant,
+                    palette.surfaceContainerHighest,
+                    palette.surfaceContainer
                 )
                 descriptionView.text = moonPhase.getDescription(context)
             } else {

@@ -16,7 +16,6 @@
 
 package org.breezyweather.ui.main.adapters.main.holder
 
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
@@ -26,11 +25,12 @@ import org.breezyweather.R
 import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatValue
+import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.ui.common.widgets.ArcProgress
-import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 
@@ -52,6 +52,10 @@ class PressureViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
+        val palette = WeatherMonetPalette.of(context, location)
+        pressureValueView.setTextColor(palette.onSurface)
+        pressureUnitView.setTextColor(palette.onSurfaceVariant)
+
         val talkBackBuilder = StringBuilder(context.getString(R.string.pressure))
         location.weather!!.current?.pressure?.let {
             val pressureUnit = SettingsManager.getInstance(context).getPressureUnit(context)
@@ -60,18 +64,8 @@ class PressureViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             pressureProgress.apply {
                 progress = mPressure.minus(963f)
                 pressureValueView.text = it.formatValue(context)
-            }
-            val isLight = ThemeManager.isLightTheme(context, location)
-            val pressureColor = WeatherTonalColors.primaryContainer(context, location)
-            pressureProgress.apply {
-                setProgressColor(pressureColor)
-                setArcBackgroundColor(
-                    if (isLight) {
-                        ColorUtils.setAlphaComponent(Color.BLACK, 24)
-                    } else {
-                        ColorUtils.setAlphaComponent(Color.WHITE, 36)
-                    }
-                )
+                setProgressColor(palette.primary)
+                setArcBackgroundColor(palette.surfaceContainerHighest)
                 max = 100f
             }
 

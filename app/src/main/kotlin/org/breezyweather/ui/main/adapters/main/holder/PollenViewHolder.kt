@@ -38,6 +38,7 @@ import org.breezyweather.domain.weather.model.getIndexName
 import org.breezyweather.domain.weather.model.getName
 import org.breezyweather.domain.weather.model.pollensWithConcentration
 import org.breezyweather.ui.main.MainActivity
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 
 class PollenViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
@@ -62,6 +63,7 @@ class PollenViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
+        val palette = WeatherMonetPalette.of(context, location)
         pollen1Container.visibility = View.GONE
 
         val talkBackBuilder = StringBuilder()
@@ -80,9 +82,9 @@ class PollenViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                 pollen1Icon.setColorFilter(pollen.getColor(context, p, pollenIndexSource))
                 pollen1Title.visibility = View.VISIBLE
                 pollen1Title.text = pollen.getName(context, p)
-                pollen1Title.setTextColor(context.getThemeColor(R.attr.colorTitleText))
+                pollen1Title.setTextColor(palette.onSurface)
                 pollen1Content.text = pollen.getIndexName(context, p, pollenIndexSource)
-                pollen1Content.setTextColor(context.getThemeColor(R.attr.colorBodyText))
+                pollen1Content.setTextColor(palette.onSurfaceVariant)
 
                 talkBackBuilder.append(context.getString(R.string.colon_separator))
                 talkBackBuilder.append(pollen1Title.text)
@@ -94,7 +96,7 @@ class PollenViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                     pollen1Icon.setColorFilter(getNegligiblePollenColor(context, pollenIndexSource))
                     pollen1Title.visibility = View.GONE
                     pollen1Content.text = getNegligiblePollenText(context, pollenIndexSource)
-                    pollen1Content.setTextColor(context.getThemeColor(R.attr.colorBodyText))
+                    pollen1Content.setTextColor(palette.onSurfaceVariant)
 
                     talkBackBuilder.append(context.getString(R.string.pollen))
                     talkBackBuilder.append(context.getString(R.string.colon_separator))
@@ -108,9 +110,9 @@ class PollenViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                 pollen2Container.visibility = View.VISIBLE
                 pollen2Icon.setColorFilter(pollen.getColor(context, p, pollenIndexSource))
                 pollen2Title.text = pollen.getName(context, p)
-                pollen2Title.setTextColor(context.getThemeColor(R.attr.colorTitleText))
+                pollen2Title.setTextColor(palette.onSurface)
                 pollen2Content.text = pollen.getIndexName(context, p, pollenIndexSource)
-                pollen2Content.setTextColor(context.getThemeColor(R.attr.colorBodyText))
+                pollen2Content.setTextColor(palette.onSurfaceVariant)
 
                 talkBackBuilder.append(context.getString(org.breezyweather.unit.R.string.locale_separator))
                 talkBackBuilder.append(pollen2Title.text)

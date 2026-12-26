@@ -53,7 +53,7 @@
                 android:id="@+id/waves_background"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:alpha="0.12"
+                android:alpha="0.14"
                 android:importantForAccessibility="no" />
 
             <ImageView
@@ -105,10 +105,9 @@
             <View
                 android:id="@+id/dew_point_circle"
                 android:background="@drawable/humidity_dew_point_circle"
-                android:padding="12dp"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:importantForAccessibility="no"
                 app:layout_constraintTop_toBottomOf="@+id/humidity_value"
                 app:layout_constraintBottom_toTopOf="@+id/block_bottom_guideline"
@@ -118,7 +117,7 @@
             <TextView
                 android:id="@+id/dew_point_value"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
-                android:textColor="?attr/colorOnTertiary"
+                android:textColor="?attr/colorOnPrimaryContainer"
                 android:gravity="center"
                 android:maxLines="1"
                 android:paddingHorizontal="2dp"
@@ -127,15 +126,16 @@
                 app:autoSizeTextType="uniform"
                 app:autoSizeMinTextSize="9sp"
                 app:autoSizeMaxTextSize="13sp"
+                app:autoSizeStepGranularity="1sp"
                 app:layout_constraintBottom_toBottomOf="@+id/dew_point_circle"
                 app:layout_constraintEnd_toEndOf="@+id/dew_point_circle"
                 app:layout_constraintStart_toStartOf="@+id/dew_point_circle"
                 app:layout_constraintTop_toTopOf="@+id/dew_point_circle"
-                tools:text="9°" />
+                tools:text="-18°" />
 
             <TextView
                 android:textAppearance="?attr/textAppearanceLabelLarge"
-                android:textColor="?attr/colorSurfaceInverse"
+                android:textColor="?attr/colorOnTertiaryContainer"
                 android:gravity="start"
                 android:id="@+id/dew_point_title"
                 android:layout_width="0dp"

@@ -19,16 +19,19 @@ package org.breezyweather.ui.theme.weatherView.materialWeatherView
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.view.OrientationEventListener
 import android.view.View
+import androidx.annotation.ColorInt
 import androidx.annotation.FloatRange
 import androidx.annotation.Size
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.withTranslation
+import org.breezyweather.ui.theme.weatherView.WeatherView
 import org.breezyweather.ui.theme.weatherView.WeatherView.WeatherKindRule
 import org.breezyweather.ui.theme.weatherView.isLandscape
 import org.breezyweather.ui.theme.weatherView.sensorManager
@@ -93,6 +96,11 @@ class MaterialPainterView(
 
     private var hasDrawn = false
     private var mDeviceOrientation: DeviceOrientation? = null
+    private var mBackgroundStyle = WeatherView.BACKGROUND_STYLE_SOLID
+    @ColorInt private var mSurfaceColor = Color.TRANSPARENT
+    @ColorInt private var mSkyTopColor = Color.TRANSPARENT
+    @ColorInt private var mSkyMidColor = Color.TRANSPARENT
+    private var mPaletteIsLight = false
 
     private enum class DeviceOrientation {
         TOP,
@@ -315,14 +323,39 @@ class MaterialPainterView(
         postInvalidate()
     }
 
+    fun setBackdrop(
+        @WeatherView.BackgroundStyleRule style: Int,
+        @ColorInt surfaceColor: Int,
+        @ColorInt skyTopColor: Int,
+        @ColorInt skyMidColor: Int,
+        isLight: Boolean,
+    ) {
+        mBackgroundStyle = style
+        mSurfaceColor = surfaceColor
+        mSkyTopColor = skyTopColor
+        mSkyMidColor = skyMidColor
+        mPaletteIsLight = isLight
+        background = getWeatherBackgroundDrawable(weatherKind, daylight)
+    }
+
     private fun getWeatherBackgroundDrawable(
         weatherKind: Int,
         daylight: Boolean,
-    ) = ResourcesCompat.getDrawable(
-        resources,
-        WeatherImplementorFactory.getBackgroundId(weatherKind, daylight),
-        null
-    )
+    ) = if (MonetSkyDrawable.safeFallbackColor(mSurfaceColor)) {
+        MonetSkyDrawable(
+            style = mBackgroundStyle,
+            surfaceColor = mSurfaceColor,
+            skyTopColor = mSkyTopColor,
+            skyMidColor = mSkyMidColor,
+            isLight = mPaletteIsLight
+        )
+    } else {
+        ResourcesCompat.getDrawable(
+            resources,
+            WeatherImplementorFactory.getBackgroundId(weatherKind, daylight),
+            null
+        )
+    }
 
     private fun setWeatherImplementor() {
         hasDrawn = false

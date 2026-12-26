@@ -25,6 +25,7 @@ import org.breezyweather.common.extensions.currentLocale
 import org.breezyweather.common.options.DarkMode
 import org.breezyweather.common.options.NotificationStyle
 import org.breezyweather.common.options.UpdateInterval
+import org.breezyweather.common.options.WeatherBackgroundStyle
 import org.breezyweather.common.options.WidgetWeekIconMode
 import org.breezyweather.common.options.appearance.BackgroundAnimationMode
 import org.breezyweather.common.options.appearance.CardDisplay
@@ -322,6 +323,15 @@ class SettingsManager private constructor(
             notifySettingsChanged()
         }
         get() = config.getBoolean("main_screen_background", true)
+
+    var weatherBackgroundStyle: WeatherBackgroundStyle
+        set(value) {
+            config.edit().putString("weather_background_style", value.id).apply()
+            notifySettingsChanged()
+        }
+        get() = WeatherBackgroundStyle.getInstance(
+            config.getString("weather_background_style", null) ?: "solid"
+        )
 
     var isTrendHorizontalLinesEnabled: Boolean
         set(value) {

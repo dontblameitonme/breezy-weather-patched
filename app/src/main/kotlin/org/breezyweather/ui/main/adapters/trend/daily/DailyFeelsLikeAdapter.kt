@@ -29,7 +29,8 @@ import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatPercent
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.resource.ResourceHelper
@@ -147,19 +148,19 @@ class DailyFeelsLikeAdapter(
                 )
             val lightTheme = ThemeManager.isLightTheme(itemView.context, location)
             mPolylineAndHistogramView.setLineColors(
-                themeColors[1],
-                themeColors[2],
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline)
+                WeatherMonetPalette.of(itemView.context, location).primary,
+                WeatherMonetPalette.of(itemView.context, location).trendLowLine,
+                WeatherMonetPalette.of(itemView.context, location).chartDivider
             )
             mPolylineAndHistogramView.setShadowColors(
-                themeColors[1],
-                themeColors[2],
+                WeatherMonetPalette.of(itemView.context, location).primary,
+                WeatherMonetPalette.of(itemView.context, location).trendLowLine,
                 lightTheme
             )
             mPolylineAndHistogramView.setTextColors(
-                activity.getThemeColor(R.attr.colorTitleText),
-                activity.getThemeColor(R.attr.colorBodyText),
-                activity.getThemeColor(R.attr.colorPrecipitationProbability)
+                WeatherMonetPalette.of(itemView.context, location).onSurface,
+                WeatherMonetPalette.of(itemView.context, location).onSurfaceVariant,
+                WeatherMonetPalette.of(itemView.context, location).primary
             )
             mPolylineAndHistogramView.setHistogramAlpha(if (lightTheme) 0.2f else 0.5f)
             dailyItem.setNightIconDrawable(

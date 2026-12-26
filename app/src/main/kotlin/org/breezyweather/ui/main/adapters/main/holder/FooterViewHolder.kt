@@ -65,9 +65,9 @@ import org.breezyweather.ui.common.composables.AlertDialogLink
 import org.breezyweather.ui.common.composables.AlertDialogNoPadding
 import org.breezyweather.ui.main.MainActivity
 import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.compose.BreezyWeatherTheme
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
-import org.breezyweather.ui.theme.weatherView.WeatherViewController
 
 class FooterViewHolder(
     private val composeView: ComposeView,
@@ -96,7 +96,7 @@ class FooterViewHolder(
         location: Location,
         modifier: Modifier = Modifier,
     ) {
-        val delegate = remember { ThemeManager.getInstance(context).weatherThemeDelegate }
+        val palette = remember(location) { WeatherMonetPalette.of(context, location) }
         val dialogOpenState = remember { mutableStateOf(false) }
         val dialogLinkOpenState = remember { mutableStateOf(false) }
         val linkToOpen = rememberSaveable { mutableStateOf("") }
@@ -152,13 +152,7 @@ class FooterViewHolder(
                         withLink(moreClickableLinkAnnotation) { append(moreLabel) }
                     } ?: withLink(moreClickableLinkAnnotation) { append(stringResource(R.string.data_sources)) }
                 },
-                color = Color(
-                    delegate.getOnBackgroundColor(
-                        context,
-                        WeatherViewController.getWeatherKind(location),
-                        WeatherViewController.isDaylight(location)
-                    )
-                ).copy(alpha = 0.80f),
+                color = Color(palette.onSurfaceVariant),
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Normal

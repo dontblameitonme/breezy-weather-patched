@@ -35,7 +35,8 @@ import org.breezyweather.domain.weather.model.drawableArrow
 import org.breezyweather.domain.weather.model.getColor
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getGustsColor
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.unit.speed.Speed.Companion.metersPerSecond
 
@@ -94,14 +95,14 @@ class HourlyWindAdapter(
             mPolylineAndHistogramView.setLineColors(
                 windColor,
                 windColor,
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline),
+                WeatherMonetPalette.of(itemView.context, location).chartDivider,
                 windGustsColor ?: windColor
             )
 
             mPolylineAndHistogramView.setTextColors(
-                activity.getThemeColor(R.attr.colorTitleText),
-                activity.getThemeColor(R.attr.colorBodyText),
-                activity.getThemeColor(R.attr.colorTitleText)
+                WeatherMonetPalette.of(itemView.context, location).onSurface,
+                WeatherMonetPalette.of(itemView.context, location).onSurfaceVariant,
+                WeatherMonetPalette.of(itemView.context, location).onSurface
             )
             mPolylineAndHistogramView.setHistogramAlpha(1f)
             hourlyItem.contentDescription = talkBackBuilder.toString()

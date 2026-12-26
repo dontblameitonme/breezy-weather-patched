@@ -1,78 +1,72 @@
 ---
-name: Breezy M3 Pixel Weather
-description: A Material Design 3 weather interface modeled on Pixel Weather, uniting sky-derived tonal surfaces, uniform rounded card geometry, and crisp tabular telemetry.
-version: alpha
+name: Weather Material 3 Monet
+description: Standard Material Design 3 weather interface powered by Google SchemeTonalSpot Monet dynamic color extraction from all 12 weather skies, three user-selectable backdrop styles (default pure solid surface), and native WeatherView animations.
+version: 1.0.0
 colors:
   light:
-    primary: "#934A1B"
-    on-primary: "#FFFFFF"
-    primary-container: "#FFDBC9"
-    on-primary-container: "#341100"
-    secondary: "#765848"
-    on-secondary: "#FFFFFF"
-    secondary-container: "#FFDBC9"
-    on-secondary-container: "#2B160B"
-    tertiary: "#656032"
-    on-tertiary: "#FFFFFF"
-    tertiary-container: "#ECE5AA"
-    on-tertiary-container: "#201C00"
-    error: "#BA1A1A"
-    on-error: "#FFFFFF"
-    error-container: "#FFDAD6"
+    primary: "#39608f"
+    on-primary: "#ffffff"
+    primary-container: "#d3e4ff"
+    on-primary-container: "#1e4876"
+    secondary: "#545f70"
+    on-secondary: "#ffffff"
+    secondary-container: "#d8e3f8"
+    on-secondary-container: "#3c4758"
+    tertiary: "#6c5677"
+    on-tertiary: "#ffffff"
+    tertiary-container: "#f5d9ff"
+    on-tertiary-container: "#543f5e"
+    error: "#ba1a1a"
+    on-error: "#ffffff"
+    error-container: "#ffdad6"
     on-error-container: "#410002"
-    background: "#F9EBE4"
-    on-background: "#231A15"
-    surface: "#F9EBE4"
-    surface-dim: "#E8D6CC"
-    surface-bright: "#FFF8F5"
-    surface-container-lowest: "#FFFFFF"
-    surface-container-low: "#FDF2EC"
-    surface-container: "#F5E4DA"
-    surface-container-high: "#EED9CE"
-    surface-container-highest: "#E7CFC2"
-    on-surface: "#231A15"
-    on-surface-variant: "#52443C"
-    outline: "#85736A"
-    outline-variant: "#D7C2B7"
-    surface-tint: "#934A1B"
-    warning-container: "#DCE8FF"
-    on-warning-container: "#0B2956"
-    warning-accent: "#1E5BB5"
+    background: "#f8f9ff"
+    on-background: "#191c20"
+    surface: "#f8f9ff"
+    surface-dim: "#d8dae0"
+    surface-bright: "#f8f9ff"
+    surface-container-lowest: "#ffffff"
+    surface-container-low: "#f2f3fa"
+    surface-container: "#ecedf4"
+    surface-container-high: "#e7e8ee"
+    surface-container-highest: "#e1e2e8"
+    on-surface: "#191c20"
+    on-surface-variant: "#43474e"
+    outline: "#73777f"
+    outline-variant: "#c3c6cf"
+    surface-tint: "#39608f"
   dark:
-    primary: "#FFB68B"
-    on-primary: "#542100"
-    primary-container: "#753405"
-    on-primary-container: "#FFDBC9"
-    secondary: "#E6BEAA"
-    on-secondary: "#432B1D"
-    secondary-container: "#5C4032"
-    on-secondary-container: "#FFDBC9"
-    tertiary: "#CFC991"
-    on-tertiary: "#353107"
-    tertiary-container: "#4C481C"
-    on-tertiary-container: "#ECE5AA"
-    error: "#FFB4AB"
+    primary: "#bcc2ff"
+    on-primary: "#242b61"
+    primary-container: "#3b4279"
+    on-primary-container: "#dfe0ff"
+    secondary: "#c4c5dd"
+    on-secondary: "#2d2f42"
+    secondary-container: "#444559"
+    on-secondary-container: "#e0e0f9"
+    tertiary: "#e7bad6"
+    on-tertiary: "#45263d"
+    tertiary-container: "#5e3c54"
+    on-tertiary-container: "#ffd7ef"
+    error: "#ffb4ab"
     on-error: "#690005"
-    error-container: "#93000A"
-    on-error-container: "#FFDAD6"
-    background: "#231712"
-    on-background: "#F1DFD6"
-    surface: "#231712"
-    surface-dim: "#1A110D"
-    surface-bright: "#44342D"
-    surface-container-lowest: "#150D09"
-    surface-container-low: "#2A1C16"
-    surface-container: "#32221B"
-    surface-container-high: "#3C2A22"
-    surface-container-highest: "#47342B"
-    on-surface: "#F1DFD6"
-    on-surface-variant: "#D7C2B7"
-    outline: "#A08D83"
-    outline-variant: "#52443C"
-    surface-tint: "#FFB68B"
-    warning-container: "#1E314D"
-    on-warning-container: "#D6E4FF"
-    warning-accent: "#7FB0FF"
+    error-container: "#93000a"
+    on-error-container: "#ffdad6"
+    background: "#131318"
+    on-background: "#e4e1e9"
+    surface: "#131318"
+    surface-dim: "#131318"
+    surface-bright: "#39393f"
+    surface-container-lowest: "#0d0e13"
+    surface-container-low: "#1b1b21"
+    surface-container: "#1f1f25"
+    surface-container-high: "#29292f"
+    surface-container-highest: "#34343a"
+    on-surface: "#e4e1e9"
+    on-surface-variant: "#c7c5d0"
+    outline: "#91909a"
+    outline-variant: "#46464f"
+    surface-tint: "#bcc2ff"
 typography:
   display-hero:
     fontFamily: Roboto
@@ -80,7 +74,6 @@ typography:
     fontWeight: "400"
     lineHeight: 96px
     letterSpacing: -0.04em
-    fontFeature: '"tnum"'
   headline-city:
     fontFamily: Roboto
     fontSize: 22px
@@ -97,7 +90,6 @@ typography:
     fontWeight: "400"
     lineHeight: 40px
     letterSpacing: -0.02em
-    fontFeature: '"tnum"'
   body-md:
     fontFamily: Roboto
     fontSize: 14px
@@ -119,123 +111,59 @@ rounded:
   md: 12px
   lg: 16px
   xl: 24px
-  card: 28px
-  full: 9999px
-spacing:
-  xs: 4px
-  sm: 8px
-  md: 12px
-  lg: 16px
-  xl: 24px
-motion:
-  page-slide:
-    duration: 300ms
-    timingFunction: cubic-bezier(0.2, 0, 0, 1)
-  tab-switch:
-    duration: 200ms
-    timingFunction: cubic-bezier(0.2, 0, 0, 1)
-components:
-  forecast-card:
-    backgroundColor: "{colors.dark.surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    rounded: "{rounded.card}"
-    padding: "{spacing.lg}"
-  metric-tile:
-    backgroundColor: "{colors.dark.surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  filter-chip-selected:
-    backgroundColor: "{colors.dark.primary-container}"
-    textColor: "{colors.dark.on-primary-container}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
-    height: 36px
-  filter-chip-idle:
-    backgroundColor: "{colors.dark.surface-container-high}"
-    textColor: "{colors.dark.on-surface-variant}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
-    height: 36px
-  alert-banner:
-    backgroundColor: "{colors.dark.warning-container}"
-    textColor: "{colors.dark.on-warning-container}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  button-icon:
-    backgroundColor: transparent
-    textColor: "{colors.dark.on-surface}"
-    rounded: "{rounded.full}"
-    size: 40px
+  2xl: 28px
+  full: 999px
 ---
 
 ## Overview
 
-A mobile weather client modeled on Google Pixel Weather under Material Design 3. Every surface, card, chip, and chart line derives from a single weather-tinted tonal seed so the entire scroll reads as one calm physical atmosphere rather than dark boxes pasted onto a warm sky.
-
-The tone is quiet, factual, and native to Android. No glassmorphism, no neon accents, no decorative badges, and no promotional copy appear anywhere on screen.
+A pure Material Design 3 weather experience (`Weather` / `天气`) powered by Google's `material-color-utilities` (`Hct`, `SchemeTonalSpot`, `MaterialDynamicColors`). Each of the 12 weather conditions dynamically derives its own cohesive Monet palette from the actual rendered gradient midpoint of `weather_background_*.xml`, preserving upstream `WeatherImplementorFactory` Canvas animations unchanged.
 
 ## Colors
 
-Tokens are generated from a single HCT weather seed (`sunny` warm terracotta shown above; `night` shifts to slate-indigo, `rain` shifts to misty teal-slate) and split into full `light` and `dark` Material 3 tonal roles.
-
-- **Canvas & Container Hierarchy:** `{colors.dark.background}` and `{colors.light.background}` carry the top sky atmosphere fading smoothly into `{colors.dark.surface}`. Cards step one tonal level up to `surface-container` so separation comes purely from tone, never heavy shadows or outlines.
-- **Primary & Chips:** Active forecast tabs use `primary-container` with `on-primary-container`; inactive tabs step to `surface-container-high`. This removes the mismatched lavender pills seen in the original app.
-- **Warning Banner:** Blue wind warnings map to a harmonized cool-blue tonal container (`warning-container` / `on-warning-container`) rather than a glaring blue triangle on a dark red slab.
-- **Contrast Floor:** All primary text on cards meets WCAG AA (at least 4.5:1 for body and labels).
+- The static tokens above represent the reference Clear Night (`#3F4DBA` seed, dark) and Clear Day (`#2B6CB0` seed, light) outputs from `SchemeTonalSpot`.
+- At runtime, `WeatherMonetPalette` computes and caches palettes per `(weatherKind, daylight, isLight)`.
+- All main screen surfaces use **solid opaque** tonal roles (`{colors.dark.surface}`, `{colors.dark.surface-container}`, `{colors.dark.surface-container-high}`, `{colors.dark.surface-container-highest}`) — no translucent glass cards, no hairline white strokes.
+- Active segmented tabs use `{colors.dark.secondary-container}` / `{colors.dark.on-secondary-container}` (never high-chroma `primary`).
+- Dew point pills use `{colors.dark.primary-container}` / `{colors.dark.on-primary-container}`.
+- Alert cards harmonize severity colors through `SchemeTonalSpot`.
 
 ## Typography
 
-One system typeface family: **Roboto** paired with the device CJK sans (`MiSans` / `PingFang SC` / `Noto Sans SC`).
-
-- Hero temperature uses `display-hero` (96px, Regular 400, tabular figures) with the degree symbol superscripted cleanly without heavy bold bulk.
-- Metric tile numerals use `metric-value` (36px, Regular 400, tabular figures) so values align consistently down the two-column grid.
-- Card headers use `title-card` (16px, Medium 500), never all-caps tracking.
+- Hero temperature uses `{typography.display-hero}` with tabular numerals.
+- City bar uses `{typography.headline-city}` tinted to `onSurface`.
+- Card headers use `{typography.title-card}` (`onSurface` for section cards, `onSurfaceVariant` for compact metric tiles).
+- Metric values use `{typography.metric-value}` and labels use `{typography.label-lg}` / `{typography.label-sm}`.
 
 ## Layout
 
-- Single-column mobile scroll with `16px` (`spacing.lg`) horizontal margins and `12px` (`spacing.md`) vertical gap between cards.
-- Forecast sections (`每日预报`, `逐小时预报`) span full width.
-- Telemetry tiles use a balanced two-column grid (`风况` + `空气质量`, `相对湿度` + `紫外线指数`, `气压` + `太阳`, and a full-width `月亮` card to avoid an orphan half-row).
+- Single-column scrollable cards (`{rounded.2xl}` / `28dp`) above a uniform 2-column square metric grid (`{rounded.xl}` / `24dp`).
+- Three user-selectable backdrop styles in Settings -> Main screen -> Background style (all with `isDither = true` on gradients):
+  1. `radial_glow`: Pure `surface` base plus soft top radial sky glow fading to transparent before the first card.
+  2. `solid` (**default**): Pure opaque `surface` with native animated weather particles and Monet-tinted controls.
+  3. `short_gradient`: High-chroma 5-stop ease-out sky fade across the top 36% into `surface`.
 
 ## Elevation & Depth
 
-Material Design 3 tonal elevation only. Level 0 is the atmospheric canvas; Level 1 is `surface-container` cards; Level 2 is `surface-container-high` interactive chips and tracks. Zero blurred drop shadows and zero backdrop blur filters.
+- Zero drop shadows (`cardElevation = 0dp`, `strokeWidth = 0dp`). Hierarchy comes strictly from Material 3 tonal steps (`surface` -> `surface-container` -> `surface-container-high` -> `surface-container-highest`).
 
 ## Shapes
 
-Every card belongs to the same soft rounded family:
-- Full-width forecast cards: `28px` (`rounded.card`).
-- Alert banner and metric tiles: `24px` (`rounded.xl`).
-- Filter chips, progress tracks, and icon buttons: `9999px` (`rounded.full`).
-
-No scalloped flower polygons, no notched blobs, and no competing circular vs square tile silhouettes.
-
-## Motion & Micro-interaction
-
-Matches Android's native horizontal slide transition used when opening and closing the block-ordering screen (`CardDisplayManageActivity`):
-- Push / pop / predictive back all translate horizontally (`300ms`, `cubic-bezier(0.2, 0, 0, 1)`) with `1/3` parallax offset on the underlying screen.
-- No corner-rounding shrink or cross-fade on back navigation.
-
-## Voice & Content Strategy
-
-Concise meteorological facts only. Display location name, freshness timestamp, condition, temperature, feels-like, daily range, active warnings, forecast charts, telemetry metrics, and data-source attribution. Never display version marketing tags, free-tier capability descriptions, or internal API details inside the weather UI.
+- Section cards (alert, daily forecast, hourly forecast, precipitation nowcast): `28dp`.
+- Metric tiles (wind, AQI, humidity, UV, pressure including `layout-v26`, sun, moon, visibility, precipitation): `24dp`.
+- Segmented buttons, dew point pill, UV linear progress track: full pill / `4dp` bar radius.
 
 ## Components
 
-- **Forecast Card (`forecast-card`):** Leading Material icon + `title-card`, single row of pill filter chips, 5-column horizon header, smooth dual/single curve SVG with restrained tonal area fill.
-- **Metric Tile (`metric-tile`):** Clean `24px` rounded rectangle containing leading icon + label, prominent `metric-value` with muted unit, single-line interpretation, and one compact M3 indicator (rounded linear bar with track gap, compass arrow badge, or sun/moon dashed arc).
-- **Alert Banner (`alert-banner`):** Semantic tonal pill container with crisp rounded warning glyph, bold title, timestamp, and trailing chevron.
-- **Attribution Footer:** Centered `body-md` / `label-sm` links with `white-space: nowrap` on `查看更多` so the last word never splits mid-phrase.
+- **Trend Charts**: `TrendRecyclerViewScrollBar` blends subtle `onSurface` alpha overlay directly onto `surfaceContainer`, avoiding opaque black strips. Divider lines use `outlineVariant`, labels use `onSurface` / `onSurfaceVariant`, and non-semantic curves use `primary` / `tertiary`.
+- **UV Tile**: Uses `LinearProgressIndicator` (`max = 11`, `8dp` track thickness, `4dp` radius) with `surfaceContainerHighest` track.
+- **Footer**: `12sp` regular weight in `onSurfaceVariant`, keeping `查看更多` non-breaking via `\u2060`.
 
 ## Do's and Don'ts
 
-- **Do** derive every card, chip, and chart accent from the active weather scene's Material 3 tonal palette.
-- **Do** keep all metric tiles in a calm, uniform `24px` rounded-rectangle grid.
-- **Do** use horizontal slide + parallax consistently across both Activity transitions and Compose `NavHost` predictive back.
-- **Do** keep the bottom attribution strictly to weather data sources and `查看更多`.
-- **Don't** mix pure-black cards onto a bright orange sky canvas.
-- **Don't** put scalloped polygons, jagged stars, or floating purple waves on individual telemetry cards.
-- **Don't** use frosted glassmorphism, neon gradients, or promotional status badges inside the app UI.
-- **Don't** fall back to `scaleOut` / `fadeOut` on edge-swipe back gestures.
+- **Do** derive every main-screen surface, tab, chart divider, and text color from `WeatherMonetPalette`.
+- **Do** keep native `WeatherImplementorFactory` Canvas animations and gravity-sensor parallax intact.
+- **Do** enable dithering on dark sky gradients to prevent OLED banding.
+- **Don't** mix translucent cards with opaque `colorMainCardBackground` child decorations.
+- **Don't** hardcode arbitrary HSV blends or competing purple/pink defaults over weather palettes.
+- **Don't** add promotional or filler copy inside the weather UI.

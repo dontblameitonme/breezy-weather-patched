@@ -20,6 +20,8 @@ import android.app.Activity
 import android.content.Context
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
@@ -29,6 +31,7 @@ import org.breezyweather.BreezyWeather
 import org.breezyweather.R
 import org.breezyweather.common.extensions.isMotionReduced
 import org.breezyweather.common.extensions.plus
+import org.breezyweather.common.options.WeatherBackgroundStyle
 import org.breezyweather.common.options.appearance.BackgroundAnimationMode
 import org.breezyweather.common.options.appearance.CardDisplay
 import org.breezyweather.common.options.appearance.DailyTrendDisplay
@@ -125,17 +128,40 @@ fun MainScreenSettingsScreen(
 
             sectionHeaderItem(R.string.settings_main_section_options)
             switchPreferenceItem(R.string.settings_main_background_title) { id ->
+                val bgEnabledState = remember {
+                    mutableStateOf(SettingsManager.getInstance(context).mainScreenBackgroundEnabled)
+                }
                 SwitchPreferenceView(
                     titleId = id,
                     summaryOnId = R.string.settings_enabled,
                     summaryOffId = R.string.settings_disabled,
-                    checked = SettingsManager.getInstance(context).mainScreenBackgroundEnabled,
+                    checked = bgEnabledState.value,
                     isFirst = true,
                     onValueChanged = {
                         SettingsManager.getInstance(context).mainScreenBackgroundEnabled = it
+                        bgEnabledState.value = it
                     }
                 )
             }
+            smallSeparatorItem()
+            listPreferenceItem(R.string.settings_main_background_style_title) { id ->
+                val styleState = remember {
+                    mutableStateOf(SettingsManager.getInstance(context).weatherBackgroundStyle)
+                }
+                ListPreferenceView(
+                    titleId = id,
+                    selectedKey = styleState.value.id,
+                    valueArrayId = R.array.weather_background_style_values,
+                    nameArrayId = R.array.weather_background_styles,
+                    card = true,
+                    onValueChanged = {
+                        val newStyle = WeatherBackgroundStyle.getInstance(it)
+                        SettingsManager.getInstance(context).weatherBackgroundStyle = newStyle
+                        styleState.value = newStyle
+                    }
+                )
+            }
+            smallSeparatorItem()
             switchPreferenceItem(R.string.settings_main_threshold_lines_on_charts) { id ->
                 SwitchPreferenceView(
                     titleId = id,

@@ -35,7 +35,8 @@ import org.breezyweather.domain.weather.model.drawableArrow
 import org.breezyweather.domain.weather.model.getColor
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getGustsColor
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.chart.DoubleHistogramView
 import org.breezyweather.unit.speed.Speed.Companion.metersPerSecond
 
@@ -110,11 +111,11 @@ class DailyWindAdapter(
             mDoubleHistogramView.setLineColors(
                 dayWindColor,
                 nightWindColor,
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline),
+                WeatherMonetPalette.of(itemView.context, location).chartDivider,
                 dayWindGustsColor ?: dayWindColor,
                 nightWindGustsColor ?: nightWindColor
             )
-            mDoubleHistogramView.setTextColors(activity.getThemeColor(R.attr.colorBodyText))
+            mDoubleHistogramView.setTextColors(WeatherMonetPalette.of(itemView.context, location).onSurfaceVariant)
             mDoubleHistogramView.setHistogramAlphas(1f, 0.5f)
 
             if (daily.night?.wind?.isValid == true) {

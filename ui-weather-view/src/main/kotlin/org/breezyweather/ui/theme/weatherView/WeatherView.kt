@@ -16,6 +16,7 @@
 
 package org.breezyweather.ui.theme.weatherView
 
+import androidx.annotation.ColorInt
 import androidx.annotation.IntDef
 
 /**
@@ -41,7 +42,23 @@ interface WeatherView {
     )
     annotation class WeatherKindRule
 
+    @IntDef(
+        BACKGROUND_STYLE_SOLID,
+        BACKGROUND_STYLE_RADIAL_GLOW,
+        BACKGROUND_STYLE_SHORT_GRADIENT
+    )
+    annotation class BackgroundStyleRule
+
     fun setWeather(@WeatherKindRule weatherKind: Int, daytime: Boolean, darkMode: Boolean)
+
+    fun setBackgroundStyle(@BackgroundStyleRule style: Int) {}
+
+    fun setBackgroundPalette(
+        @ColorInt surfaceColor: Int,
+        @ColorInt skyTopColor: Int,
+        @ColorInt skyMidColor: Int,
+        isLight: Boolean,
+    ) {}
 
     fun onScroll(scrollY: Int)
 
@@ -65,5 +82,9 @@ interface WeatherView {
         const val WEATHER_KIND_THUNDER = 10
         const val WEATHER_KIND_THUNDERSTORM = 11
         const val WEATHER_KIND_WIND = 12
+
+        const val BACKGROUND_STYLE_SOLID = 0
+        const val BACKGROUND_STYLE_RADIAL_GLOW = 1
+        const val BACKGROUND_STYLE_SHORT_GRADIENT = 2
     }
 }

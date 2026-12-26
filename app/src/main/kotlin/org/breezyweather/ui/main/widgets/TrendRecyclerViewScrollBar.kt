@@ -43,17 +43,26 @@ class TrendRecyclerViewScrollBar : ItemDecoration() {
     @ColorInt
     private var mCenterColor = 0
     fun resetColor(context: Context) {
-        mThemeChanged = true
-        mEndPointsColor = context.getThemeColor(R.attr.colorMainCardBackground)
-        mCenterColor = org.breezyweather.common.utils.ColorUtils.blendColor(
-            // lightTheme
-            //        ? Color.argb((int) (0.02 * 255), 0, 0, 0)
-            //        : Color.argb((int) (0.08 * 255), 0, 0, 0),
+        val cardBg = context.getThemeColor(R.attr.colorMainCardBackground)
+        val center = org.breezyweather.common.utils.ColorUtils.blendColor(
             ColorUtils.setAlphaComponent(
                 context.getThemeColor(androidx.appcompat.R.attr.colorPrimary),
                 (0.05 * 255).toInt()
             ),
-            context.getThemeColor(R.attr.colorMainCardBackground)
+            cardBg
+        )
+        resetColor(cardBg, center)
+    }
+
+    fun resetColor(
+        @ColorInt cardBackgroundColor: Int,
+        @ColorInt highlightOverlayColor: Int,
+    ) {
+        mThemeChanged = true
+        mEndPointsColor = cardBackgroundColor
+        mCenterColor = org.breezyweather.common.utils.ColorUtils.blendColor(
+            highlightOverlayColor,
+            cardBackgroundColor
         )
     }
 

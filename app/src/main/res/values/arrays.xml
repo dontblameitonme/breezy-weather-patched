@@ -17,6 +17,18 @@
         <item>dark</item>
     </string-array>
 
+    <!-- Weather background style. -->
+    <string-array name="weather_background_styles">
+        <item>@string/settings_main_background_style_radial</item>
+        <item>@string/settings_main_background_style_solid</item>
+        <item>@string/settings_main_background_style_short</item>
+    </string-array>
+    <string-array name="weather_background_style_values">
+        <item>radial_glow</item>
+        <item>solid</item>
+        <item>short_gradient</item>
+    </string-array>
+
     <!-- Location-based dark mode. -->
     <string-array name="dark_modes_location">
         <item>@string/settings_appearance_dark_mode_locations_day_night</item>

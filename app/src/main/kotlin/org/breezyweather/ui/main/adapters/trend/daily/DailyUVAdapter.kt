@@ -31,7 +31,8 @@ import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.domain.weather.model.getContentDescription
 import org.breezyweather.domain.weather.model.getUVColor
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.weatherView.WeatherViewController
@@ -76,7 +77,7 @@ class DailyUVAdapter(
             mPolylineAndHistogramView.setLineColors(
                 daily.uV?.getUVColor(activity) ?: Color.TRANSPARENT,
                 daily.uV?.getUVColor(activity) ?: Color.TRANSPARENT,
-                activity.getThemeColor(com.google.android.material.R.attr.colorOutline)
+                WeatherMonetPalette.of(itemView.context, location).chartDivider
             )
 
             val themeColors = ThemeManager.getInstance(itemView.context)
@@ -89,9 +90,9 @@ class DailyUVAdapter(
             val lightTheme = ThemeManager.isLightTheme(itemView.context, location)
             mPolylineAndHistogramView.setShadowColors(themeColors[1], themeColors[2], lightTheme)
             mPolylineAndHistogramView.setTextColors(
-                activity.getThemeColor(R.attr.colorTitleText),
-                activity.getThemeColor(R.attr.colorBodyText),
-                activity.getThemeColor(R.attr.colorTitleText)
+                WeatherMonetPalette.of(itemView.context, location).onSurface,
+                WeatherMonetPalette.of(itemView.context, location).onSurfaceVariant,
+                WeatherMonetPalette.of(itemView.context, location).onSurface
             )
             mPolylineAndHistogramView.setHistogramAlpha(if (lightTheme) 1f else 0.5f)
             dailyItem.contentDescription = talkBackBuilder.toString()

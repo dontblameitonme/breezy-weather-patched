@@ -27,7 +27,8 @@ import org.breezyweather.common.extensions.getHourIn24Format
 import org.breezyweather.common.extensions.getThemeColor
 import org.breezyweather.common.options.appearance.DetailScreen
 import org.breezyweather.common.utils.helpers.IntentHelper
-import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.common.widgets.trend.TrendRecyclerView
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.common.widgets.trend.TrendRecyclerViewAdapter
 import org.breezyweather.ui.common.widgets.trend.item.HourlyTrendItemView
 import kotlin.time.Duration.Companion.days
@@ -55,7 +56,7 @@ abstract class AbsHourlyTrendAdapter(
             hourlyItem.setHourText(hourly.date.getHour(location, activity))
             val useAccentColorForDate = position == 0 || hourly.date.getHourIn24Format(location) == "0"
             hourlyItem.setTextColor(
-                context.getThemeColor(if (useAccentColorForDate) R.attr.colorTitleText else R.attr.colorBodyText)
+                if (useAccentColorForDate) WeatherMonetPalette.of(context, location).onSurface else WeatherMonetPalette.of(context, location).onSurfaceVariant
             )
         }
 

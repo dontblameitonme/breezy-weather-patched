@@ -35,6 +35,7 @@ import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.domain.weather.model.getTemperatureRangeSummary
 import org.breezyweather.ui.common.widgets.NumberAnimTextView
 import org.breezyweather.ui.main.widgets.TextRelativeClock
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.UnitWidth
 import org.breezyweather.unit.formatting.format
@@ -65,6 +66,15 @@ class HeaderViewHolder(parent: ViewGroup) : AbstractMainViewHolder(
         itemAnimationEnabled: Boolean,
     ) {
         super.onBindView(context, location, provider, listAnimationEnabled, itemAnimationEnabled)
+
+        val palette = WeatherMonetPalette.of(context, location)
+        mTemperature.setTextColor(palette.onSurface)
+        mTemperatureUnitView.setTextColor(palette.onSurface)
+        mWeatherText.setTextColor(palette.onSurface)
+        mFeelsLike.setTextColor(palette.onSurfaceVariant)
+        mTemperatureRange.setTextColor(palette.onSurfaceVariant)
+        refreshTimeText.setTextColor(palette.onSurfaceVariant)
+        timezoneText.setTextColor(palette.onSurfaceVariant)
 
         if (BreezyWeather.instance.debugMode) {
             timezoneText.visibility = View.VISIBLE

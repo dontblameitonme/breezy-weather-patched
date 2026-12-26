@@ -40,6 +40,7 @@ import org.breezyweather.domain.weather.model.getIndex
 import org.breezyweather.domain.weather.model.getName
 import org.breezyweather.domain.weather.model.validAirQuality
 import org.breezyweather.ui.common.widgets.ArcProgress
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
 import org.breezyweather.unit.formatting.format
 import kotlin.math.roundToInt
@@ -64,6 +65,10 @@ class AirQualityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         super.onBindView(activity, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
+        val palette = WeatherMonetPalette.of(context, location)
+        aqiValueView.setTextColor(palette.onSurface)
+        aqiLevelView.setTextColor(palette.onSurfaceVariant)
+
         val talkBackBuilder = StringBuilder()
         location.weather!!.validAirQuality?.let { airQuality ->
             mAqiIndex = airQuality.getIndex() ?: 0
@@ -75,7 +80,7 @@ class AirQualityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                     setProgressColor(
                         ContextCompat.getColor(context, R.color.colorLevel_1)
                     )
-                    setArcBackgroundColor(context.getThemeColor(com.google.android.material.R.attr.colorOutline))
+                    setArcBackgroundColor(palette.surfaceContainerHighest)
                 }
             } else {
                 val aqiColor = airQuality.getColor(aqiProgress.context)
@@ -83,7 +88,7 @@ class AirQualityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                     progress = mAqiIndex.toFloat()
                     aqiValueView.text = mAqiIndex.format(decimals = 0, locale = context.currentLocale)
                     setProgressColor(aqiColor)
-                    setArcBackgroundColor(ColorUtils.setAlphaComponent(aqiColor, (255 * 0.1).toInt()))
+                    setArcBackgroundColor(palette.surfaceContainerHighest)
                 }
             }
             aqiProgress.apply {
@@ -123,10 +128,11 @@ class AirQualityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
                         animation.animatedValue as Int
                     )
                 }
+                val palette = WeatherMonetPalette.of(context, mLocation)
                 val backgroundColor = ValueAnimator.ofObject(
                     ArgbEvaluator(),
-                    context.getThemeColor(com.google.android.material.R.attr.colorOutline),
-                    ColorUtils.setAlphaComponent(aqiColor, (255 * 0.1).toInt())
+                    palette.surfaceContainerHighest,
+                    palette.surfaceContainerHighest
                 )
                 backgroundColor.addUpdateListener { animation: ValueAnimator ->
                     aqiProgress.setArcBackgroundColor((animation.animatedValue as Int))

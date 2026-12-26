@@ -866,6 +866,10 @@
     <string name="settings_source_api_key_invalid">值的格式不符预期</string>
     <string name="message_please_wait_refresh">请等待刷新完成</string>
     <string name="settings_main_background_title">基于天气的背景</string>
+    <string name="settings_main_background_style_title">背景风格</string>
+    <string name="settings_main_background_style_radial">顶部径向天光</string>
+    <string name="settings_main_background_style_solid">纯净实色底</string>
+    <string name="settings_main_background_style_short">高纯度短渐隐</string>
     <string name="settings_weather_source_no_longer_exists">%s（不再存在）</string>
     <string name="action_reset_to_default">重置为默认</string>
     <string name="settings_appearance_date_format">日期格式</string>

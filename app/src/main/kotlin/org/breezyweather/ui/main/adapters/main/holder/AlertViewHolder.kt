@@ -56,6 +56,7 @@ import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.weather.model.getFormattedDates
 import org.breezyweather.ui.theme.ThemeManager
+import org.breezyweather.ui.theme.WeatherMonetPalette
 import org.breezyweather.ui.theme.compose.BreezyWeatherTheme
 import org.breezyweather.ui.theme.compose.themeRipple
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
@@ -150,10 +151,10 @@ class AlertViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
     ) {
         val activity = LocalActivity.current
         val context = LocalContext.current
-        val textColor = if (isLight) Color(0xFF142033) else Color(0xFFEAF1FF)
-        val subTextColor = textColor.copy(alpha = 0.78f)
         Column {
             location.weather!!.currentAlertList.forEach { currentAlert ->
+                val textColor = Color(WeatherMonetPalette.alertOnContainer(currentAlert.color, isLight))
+                val subTextColor = textColor.copy(alpha = 0.78f)
                 val accentColor = Color(WeatherTonalColors.alertAccent(currentAlert.color, isLight))
                 ListItem(
                     modifier = modifier

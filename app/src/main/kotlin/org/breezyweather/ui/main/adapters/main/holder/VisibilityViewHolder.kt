@@ -53,8 +53,10 @@ class VisibilityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         val talkBackBuilder = StringBuilder(context.getString(R.string.visibility))
 
         location.weather!!.current?.visibility?.let { visibility ->
-            visibilityValueView.text = UnitUtils.formatUnitsHalfSize(
-                visibility.formatMeasure(context)
+            visibilityValueView.text = UnitUtils.formatMetricValue(
+                formattedMeasure = visibility.formatMeasure(context),
+                unitScale = 16f / 38f,
+                unitColor = palette.onSurfaceVariant
             )
             visibilityDescriptionView.text = visibility.getVisibilityDescription(context)
 

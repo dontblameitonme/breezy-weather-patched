@@ -84,12 +84,22 @@ typography:
     fontSize: 16px
     fontWeight: "500"
     lineHeight: 22px
+  title-tile:
+    fontFamily: Roboto
+    fontSize: 13px
+    fontWeight: "500"
+    lineHeight: 16px
   metric-value:
     fontFamily: Roboto
-    fontSize: 36px
+    fontSize: 38px
     fontWeight: "400"
     lineHeight: 40px
     letterSpacing: -0.02em
+  metric-unit:
+    fontFamily: Roboto
+    fontSize: 16px
+    fontWeight: "400"
+    lineHeight: 20px
   body-md:
     fontFamily: Roboto
     fontSize: 14px
@@ -102,8 +112,8 @@ typography:
     lineHeight: 20px
   label-sm:
     fontFamily: Roboto
-    fontSize: 12px
-    fontWeight: "500"
+    fontSize: 13px
+    fontWeight: "400"
     lineHeight: 16px
 rounded:
   xs: 4px
@@ -132,13 +142,15 @@ A pure Material Design 3 weather experience (`Weather` / `天气`) powered by Go
 
 - Hero temperature uses `{typography.display-hero}` with tabular numerals.
 - City bar uses `{typography.headline-city}` tinted to `onSurface`.
-- Card headers use `{typography.title-card}` (`onSurface` for section cards, `onSurfaceVariant` for compact metric tiles).
-- Metric values use `{typography.metric-value}` and labels use `{typography.label-lg}` / `{typography.label-sm}`.
+- Card headers use `{typography.title-card}` (`onSurface`) for section cards, and `{typography.title-tile}` (`13sp` Medium, `onSurfaceVariant`, paired with fixed `18dp` icons) for compact metric tiles.
+- Text-based metric values use `{typography.metric-value}` (`38sp` Regular, `includeFontPadding = false`, vertically aligned at `bias = 0.42` between `title_icon` and the bottom guideline) with trailing/leading units—including `%`—in `{typography.metric-unit}` (`16sp` Regular, `onSurfaceVariant`).
+- Secondary descriptions and astro times use `{typography.label-sm}` (`13sp` Regular, `onSurfaceVariant`), anchored to the uniform `0.92` bottom guideline.
+- Arc gauge numerals use `sans-serif` Regular (`32sp` max for AQI, `26sp` max for pressure) with `14dp` inner horizontal padding inside `6dp`-stroke `260°` arcs.
 
 ## Layout
 
-- Single-column scrollable cards (`{rounded.2xl}` / `28dp`) above a uniform 2-column square metric grid (`{rounded.xl}` / `24dp`).
-- Three user-selectable backdrop styles in Settings -> Main screen -> Background style (all with `isDither = true` on gradients):
+- Single-column scrollable cards (`{rounded.2xl}` / `28dp`) above a uniform 2-column square metric grid (`{rounded.xl}` / `24dp`, `0.08 / 0.92` inner guidelines).
+- Three user-selectable backdrop styles in Settings -> Appearance -> Theme -> Background style (all with `isDither = true` on gradients):
   1. `radial_glow`: Pure `surface` base plus soft top radial sky glow fading to transparent before the first card.
   2. `solid` (**default**): Pure opaque `surface` with native animated weather particles and Monet-tinted controls.
   3. `short_gradient`: High-chroma 5-stop ease-out sky fade across the top 36% into `surface`.
@@ -156,7 +168,9 @@ A pure Material Design 3 weather experience (`Weather` / `天气`) powered by Go
 ## Components
 
 - **Trend Charts**: `TrendRecyclerViewScrollBar` blends subtle `onSurface` alpha overlay directly onto `surfaceContainer`, avoiding opaque black strips. Divider lines use `outlineVariant`, labels use `onSurface` / `onSurfaceVariant`, and non-semantic curves use `primary` / `tertiary`.
-- **UV Tile**: Uses `LinearProgressIndicator` (`max = 11`, `8dp` track thickness, `4dp` radius) with `surfaceContainerHighest` track.
+- **Wind Tile**: Uses a `26dp` circular `primaryContainer` / `onPrimaryContainer` direction badge aligned to the top-right header (`title_icon`), preventing overlap with multi-digit speeds.
+- **Humidity Tile**: Uses a fixed `28dp` `primaryContainer` / `onPrimaryContainer` dew point pill anchored to the `0.92` bottom guideline.
+- **UV Tile**: Uses `LinearProgressIndicator` (`max = 11`, `8dp` track thickness, `4dp` radius, zero gap/stop indicator) with `surfaceContainerHighest` track.
 - **Footer**: `12sp` regular weight in `onSurfaceVariant`, keeping `查看更多` non-breaking via `\u2060`.
 
 ## Do's and Don'ts

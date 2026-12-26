@@ -23,6 +23,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.ViewCompat
 import androidx.core.widget.ImageViewCompat
 import breezyweather.domain.location.model.Location
 import org.breezyweather.R
@@ -56,8 +57,9 @@ class WindViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         val palette = WeatherMonetPalette.of(context, location)
         windSpeedValueView.setTextColor(palette.onSurface)
         windDetailView.setTextColor(palette.onSurfaceVariant)
-        ImageViewCompat.setImageTintList(windDirectionView, ColorStateList.valueOf(palette.primary))
-        windDirectionView.alpha = 0.12f
+        ViewCompat.setBackgroundTintList(windDirectionView, ColorStateList.valueOf(palette.primaryContainer))
+        ImageViewCompat.setImageTintList(windDirectionView, ColorStateList.valueOf(palette.onPrimaryContainer))
+        windDirectionView.alpha = 1f
 
         val talkBackBuilder = StringBuilder(context.getString(R.string.wind))
 
@@ -66,8 +68,10 @@ class WindViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             talkBackBuilder.append(wind.getContentDescription(context))
 
             wind.speed?.let { speed ->
-                windSpeedValueView.text = UnitUtils.formatUnitsHalfSize(
-                    speed.formatMeasure(context, valueWidth = UnitWidth.NARROW)
+                windSpeedValueView.text = UnitUtils.formatMetricValue(
+                    formattedMeasure = speed.formatMeasure(context, valueWidth = UnitWidth.NARROW),
+                    unitScale = 16f / 38f,
+                    unitColor = palette.onSurfaceVariant
                 )
             }
 

@@ -31,6 +31,7 @@ import org.breezyweather.common.activities.BreezyActivity
 import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.formatPercent
 import org.breezyweather.common.options.appearance.DetailScreen
+import org.breezyweather.common.utils.UnitUtils
 import org.breezyweather.common.utils.helpers.IntentHelper
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.ui.theme.WeatherMonetPalette
@@ -66,7 +67,11 @@ class HumidityViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
         val talkBackBuilder = StringBuilder(context.getString(R.string.humidity))
         location.weather!!.current?.let { current ->
             current.relativeHumidity?.let { relativeHumidity ->
-                humidityValueView.text = relativeHumidity.formatPercent(context, UnitWidth.NARROW)
+                humidityValueView.text = UnitUtils.formatMetricValue(
+                    formattedMeasure = relativeHumidity.formatPercent(context, UnitWidth.NARROW),
+                    unitScale = 16f / 38f,
+                    unitColor = palette.onSurfaceVariant
+                )
 
                 if (relativeHumidity.inPercent in 0.0..100.0) {
                     wavesBackgroundView.setImageDrawable(

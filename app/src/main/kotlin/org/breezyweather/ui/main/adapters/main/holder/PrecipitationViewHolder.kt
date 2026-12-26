@@ -101,7 +101,11 @@ class PrecipitationViewHolder(parent: ViewGroup) : AbstractMainCardViewHolder(
             precipitationAmountView.maxLines = if (itemView.context.areBlocksSquished) 2 else 3
 
             precipitation?.total?.let { total ->
-                precipitationValueView.text = UnitUtils.formatUnitsHalfSize(total.formatMeasure(context))
+                precipitationValueView.text = UnitUtils.formatMetricValue(
+                    formattedMeasure = total.formatMeasure(context),
+                    unitScale = 16f / 38f,
+                    unitColor = palette.onSurfaceVariant
+                )
 
                 talkBackBuilder.append(context.getString(R.string.colon_separator))
                 talkBackBuilder.append(precipitationAmountView.text)

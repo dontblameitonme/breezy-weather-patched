@@ -20,8 +20,10 @@ import android.content.Context
 import android.content.res.Resources
 import android.text.SpannableString
 import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import androidx.annotation.ArrayRes
+import androidx.annotation.ColorInt
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -89,6 +91,41 @@ object UnitUtils {
                     )
                 }
             }
+    }
+
+    /**
+     * Styles leading/trailing unit substrings (including `%`) with a unified relative size and color.
+     */
+    fun formatMetricValue(
+        formattedMeasure: String,
+        unitScale: Float,
+        @ColorInt unitColor: Int,
+    ): CharSequence {
+        val firstIndexOfADigit = formattedMeasure.indexOfAny(DIGITS, 0)
+        val lastIndexOfADigit = formattedMeasure.lastIndexOfAny(DIGITS, formattedMeasure.length - 1)
+        if (firstIndexOfADigit < 0 || lastIndexOfADigit < 0 || lastIndexOfADigit > formattedMeasure.length) {
+            return formattedMeasure
+        }
+        return SpannableString(formattedMeasure).apply {
+            if (firstIndexOfADigit > 0) {
+                setSpan(RelativeSizeSpan(unitScale), 0, firstIndexOfADigit, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(ForegroundColorSpan(unitColor), 0, firstIndexOfADigit, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            if (lastIndexOfADigit + 1 < formattedMeasure.length) {
+                setSpan(
+                    RelativeSizeSpan(unitScale),
+                    lastIndexOfADigit + 1,
+                    formattedMeasure.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                setSpan(
+                    ForegroundColorSpan(unitColor),
+                    lastIndexOfADigit + 1,
+                    formattedMeasure.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
     }
 
     /**
